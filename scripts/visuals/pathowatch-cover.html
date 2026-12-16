@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url('../../assets/fonts/bricolage-grotesque.woff2') format('woff2');font-weight:200 800;}
+@font-face{font-family:'Manrope';src:url('../../assets/fonts/manrope.woff2') format('woff2');font-weight:200 800;}
+@font-face{font-family:'Instrument Serif';src:url('../../assets/fonts/instrument-serif-italic.woff2') format('woff2');font-weight:400;font-style:italic;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:'Manrope',sans-serif;background:#050c15;color:#eaf1f6;position:relative;-webkit-font-smoothing:antialiased;padding:38px 46px}
+.bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 14%,rgba(49,110,220,.30),transparent 56%),radial-gradient(circle at 88% 88%,rgba(38,190,196,.17),transparent 46%),radial-gradient(circle at 8% 92%,rgba(200,244,58,.09),transparent 42%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center,#000,transparent 82%)}
+.window{position:relative;z-index:2;height:100%;border-radius:26px;background:#0a141f;border:1px solid rgba(255,255,255,.11);box-shadow:0 50px 120px rgba(0,0,0,.65);overflow:hidden;display:flex;flex-direction:column}
+.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid rgba(255,255,255,.08);background:#0c1724;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:12px;background:#f3efe4;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.logo img{width:29px;height:29px;object-fit:contain;display:block}
+.brand b{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.crumb{color:#8296a8;font-weight:600;font-size:13px;margin-left:8px;padding-left:14px;border-left:1px solid rgba(255,255,255,.13)}
+.topright{display:flex;align-items:center;gap:9px}
+.pill{font-size:12px;font-weight:700;color:#a8b9c8;border:1px solid rgba(255,255,255,.12);padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.03)}
+.pill.blue{color:#9cc4ff;border-color:rgba(88,150,255,.4);background:rgba(60,120,230,.12)}
+.pill.lime{color:#d6f96a;border-color:rgba(200,244,58,.35);background:rgba(200,244,58,.08)}
+.avatar{width:34px;height:34px;border-radius:50%;background:#13253a;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;font-size:11px;font-weight:800;color:#9cc4ff}
+.body{flex:1;display:grid;grid-template-columns:252px 1fr 272px;min-height:0}
+.side{padding:20px 18px 60px;border-right:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.side.right{border-right:none;border-left:1px solid rgba(255,255,255,.07);padding:20px 18px 20px}
+.label{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#6f8597;margin-bottom:8px}
+.item{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);border-radius:12px;padding:10px 12px;margin-bottom:7px;display:flex;gap:10px;align-items:flex-start}
+.item .dot{width:8px;height:8px;border-radius:50%;background:#4f8df7;margin-top:5px;flex:0 0 auto}
+.item .dot.teal{background:#35c3c9}
+.item .dot.amber{background:#f2b84b}
+.item .t{font-size:12.5px;font-weight:700;color:#e7eef5;line-height:1.25}
+.item .s{font-size:10.8px;color:#7e93a5;margin-top:3px;line-height:1.4}
+.item.active{border-color:rgba(88,150,255,.45);background:linear-gradient(90deg,rgba(60,120,230,.16),rgba(60,120,230,.05))}
+.item.active .t{color:#b9d4ff}
+.item.active .dot{background:#c8f43a;box-shadow:0 0 10px rgba(200,244,58,.6)}
+.divider{height:1px;background:rgba(255,255,255,.07)}
+.meta-row{display:flex;justify-content:space-between;font-size:12px;color:#8a9eaf;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.meta-row b{color:#dfe8f0;font-weight:700}
+.main{padding:17px 18px 14px;display:flex;flex-direction:column;gap:11px;min-width:0;background:radial-gradient(circle at 50% 42%,rgba(26,58,94,.55),transparent 76%)}
+.main-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.main-head h1{font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.025em}
+.chip{font-size:11px;font-weight:800;letter-spacing:.03em;color:#d6f96a;border:1px solid rgba(200,244,58,.34);background:rgba(200,244,58,.08);padding:6px 11px;border-radius:99px;white-space:nowrap}
+.chart-card{position:relative;border-radius:18px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(180deg,#0b1a29,#08121d);padding:14px 16px 10px;flex:1;display:flex;flex-direction:column;min-height:0;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.chart-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.legend{display:flex;gap:15px;font-size:11.5px;font-weight:700;color:#bccbd9;flex-wrap:wrap}
+.legend i{width:17px;height:4px;border-radius:2px;display:inline-block;margin-right:6px;vertical-align:middle}
+.chart-src{font-size:10.5px;font-weight:700;color:#7f93a5}
+svg.chart{width:100%;height:auto;display:block;margin-top:auto}
+.subrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.subcard{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);border-radius:13px;padding:10px 12px}
+.subcard .k{font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#6f8597}
+.subcard .v{font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:700;margin-top:4px;letter-spacing:-.01em;color:#e9f0f6}
+.subcard .v small{font-family:'Manrope';font-size:11px;font-weight:700;color:#8ea2b4;letter-spacing:0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:4px}
+.seg span{text-align:center;font-size:12px;font-weight:800;padding:8px 0;border-radius:10px;border:1px solid rgba(255,255,255,.1);color:#9cb0c1;background:rgba(255,255,255,.02)}
+.seg span.on{background:#c8f43a;color:#0d1410;border-color:#c8f43a;box-shadow:0 8px 20px rgba(200,244,58,.22)}
+.param{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+.param span{font-size:12px;color:#9fb2c3;font-weight:600}
+.param span b{color:#dce7f0;font-weight:800}
+.param em{font-style:normal;min-width:74px;text-align:right;font-size:12px;font-weight:800;color:#eaf2f8;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:5px 9px}
+.btn{border-radius:12px;padding:11px 14px;text-align:center;font-size:12.5px;font-weight:800}
+.btn.primary{background:#c8f43a;color:#0c110c;box-shadow:0 12px 26px rgba(200,244,58,.2)}
+.btn.ghost{border:1px solid rgba(255,255,255,.13);color:#d8e2ea;margin-top:8px;background:rgba(255,255,255,.02)}
+.spacer{margin-top:auto}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+<div class="window">
+  <div class="topbar">
+    <div class="brand">
+      <span class="logo"><img src="pathowatch-logo.png" alt=""></span>
+      <b>PathoWatch</b>
+      <span class="crumb">Vigilancia y modelado de enfermedades infecciosas</span>
+    </div>
+    <div class="topright">
+      <span class="pill blue">Datos WHO</span>
+      <span class="pill lime">SIR · SEIR · SEIRS</span>
+      <span class="avatar">GB</span>
+    </div>
+  </div>
+  <div class="body">
+    <aside class="side">
+      <div>
+        <div class="label">Fuentes de datos</div>
+        <div class="item"><span class="dot"></span><div><div class="t">WHO Global Health Observatory</div><div class="s">API oficial de la OMS</div></div></div>
+        <div class="item"><span class="dot teal"></span><div><div class="t">WHO Outbreak News</div><div class="s">Brotes y alertas sanitarias</div></div></div>
+        <div class="item"><span class="dot amber"></span><div><div class="t">COVID-19 histórico</div><div class="s">Series por país y fecha</div></div></div>
+      </div>
+      <div class="divider"></div>
+      <div>
+        <div class="label">Módulos</div>
+        <div class="item active"><span class="dot"></span><div><div class="t">Modelos epidémicos</div><div class="s">Simulación y historial</div></div></div>
+        <div class="item"><span class="dot"></span><div><div class="t">Datos históricos</div><div class="s">Consulta por enfermedad y país</div></div></div>
+        <div class="item"><span class="dot"></span><div><div class="t">Estadísticas gráficas</div><div class="s">Comparativas e indicadores</div></div></div>
+        <div class="item"><span class="dot"></span><div><div class="t">Mapa mundial de casos</div><div class="s">Visualización geográfica</div></div></div>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="main-head">
+        <h1>Simulación epidémica</h1>
+        <span class="chip">Modelo SEIR · esquema ilustrativo</span>
+      </div>
+      <div class="chart-card">
+        <div class="chart-top">
+          <div class="legend">
+            <span><i style="background:#4f8df7"></i>Susceptibles (S)</span>
+            <span><i style="background:#f2b84b"></i>Expuestos (E)</span>
+            <span><i style="background:#c8f43a"></i>Infecciosos (I)</span>
+            <span><i style="background:#35c3c9"></i>Recuperados (R)</span>
+          </div>
+          <span class="chart-src">Curva ilustrativa</span>
+        </div>
+        <svg class="chart" viewBox="0 0 700 322" role="img" aria-label="Curvas ilustrativas del modelo SEIR">
+          <defs>
+            <linearGradient id="gI" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#c8f43a" stop-opacity=".20"/>
+              <stop offset="1" stop-color="#c8f43a" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="gS" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4f8df7" stop-opacity=".16"/>
+              <stop offset="1" stop-color="#4f8df7" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="rgba(255,255,255,.07)" stroke-width="1">
+            <line x1="0" y1="8" x2="700" y2="8"/><line x1="0" y1="78" x2="700" y2="78"/>
+            <line x1="0" y1="148" x2="700" y2="148"/><line x1="0" y1="218" x2="700" y2="218"/>
+            <line x1="0" y1="288" x2="700" y2="288"/>
+            <line x1="140" y1="8" x2="140" y2="288" stroke-dasharray="3 5"/><line x1="280" y1="8" x2="280" y2="288" stroke-dasharray="3 5"/>
+            <line x1="420" y1="8" x2="420" y2="288" stroke-dasharray="3 5"/><line x1="560" y1="8" x2="560" y2="288" stroke-dasharray="3 5"/>
+          </g>
+          <polygon points="0,300 0.0,7.2 7.0,7.5 14.0,8.0 21.0,8.6 28.0,9.5 35.0,10.7 42.0,12.3 49.0,14.3 56.0,16.9 63.0,20.3 70.0,24.7 77.0,30.2 84.0,37.3 91.0,46.1 98.0,57.0 105.0,70.2 112.0,85.8 119.0,103.8 126.0,123.7 133.0,145.1 140.0,167.0 147.0,188.5 154.0,208.5 161.0,226.4 168.0,241.6 175.0,254.1 182.0,263.9 189.0,271.5 196.0,277.2 203.0,281.5 210.0,284.7 217.0,287.0 224.0,288.8 231.0,290.1 238.0,291.1 245.0,291.8 252.0,292.4 259.0,292.9 266.0,293.2 273.0,293.5 280.0,293.7 287.0,293.9 294.0,294.1 301.0,294.2 308.0,294.3 315.0,294.4 322.0,294.4 329.0,294.5 336.0,294.5 343.0,294.6 350.0,294.6 357.0,294.7 364.0,294.7 371.0,294.7 378.0,294.7 385.0,294.7 392.0,294.7 399.0,294.8 406.0,294.8 413.0,294.8 420.0,294.8 427.0,294.8 434.0,294.8 441.0,294.8 448.0,294.8 455.0,294.8 462.0,294.8 469.0,294.8 476.0,294.8 483.0,294.8 490.0,294.8 497.0,294.8 504.0,294.8 511.0,294.8 518.0,294.8 525.0,294.8 532.0,294.8 539.0,294.8 546.0,294.8 553.0,294.8 560.0,294.8 567.0,294.8 574.0,294.8 581.0,294.8 588.0,294.8 595.0,294.8 602.0,294.8 609.0,294.8 616.0,294.8 623.0,294.8 630.0,294.8 637.0,294.8 644.0,294.8 651.0,294.8 658.0,294.8 665.0,294.8 672.0,294.8 679.0,294.8 686.0,294.8 693.0,294.8 700.0,294.8 700,300" fill="url(#gS)"/>
+          <polygon points="0,300 0.0,295.7 7.0,295.5 14.0,295.3 21.0,295.0 28.0,294.7 35.0,294.3 42.0,293.8 49.0,293.1 56.0,292.2 63.0,291.1 70.0,289.6 77.0,287.6 84.0,285.2 91.0,282.1 98.0,278.2 105.0,273.5 112.0,267.8 119.0,261.1 126.0,253.5 133.0,245.2 140.0,236.4 147.0,227.8 154.0,219.7 161.0,212.7 168.0,207.2 175.0,203.7 182.0,202.1 189.0,202.4 196.0,204.4 203.0,207.8 210.0,212.3 217.0,217.5 224.0,223.3 231.0,229.2 238.0,235.1 245.0,240.9 252.0,246.4 259.0,251.6 266.0,256.4 273.0,260.9 280.0,264.9 287.0,268.6 294.0,271.9 301.0,274.8 308.0,277.4 315.0,279.7 322.0,281.8 329.0,283.6 336.0,285.2 343.0,286.6 350.0,287.8 357.0,288.9 364.0,289.8 371.0,290.6 378.0,291.3 385.0,291.9 392.0,292.5 399.0,292.9 406.0,293.3 413.0,293.7 420.0,294.0 427.0,294.3 434.0,294.5 441.0,294.7 448.0,294.9 455.0,295.0 462.0,295.2 469.0,295.3 476.0,295.4 483.0,295.5 490.0,295.5 497.0,295.6 504.0,295.6 511.0,295.7 518.0,295.7 525.0,295.8 532.0,295.8 539.0,295.8 546.0,295.9 553.0,295.9 560.0,295.9 567.0,295.9 574.0,295.9 581.0,295.9 588.0,295.9 595.0,295.9 602.0,296.0 609.0,296.0 616.0,296.0 623.0,296.0 630.0,296.0 637.0,296.0 644.0,296.0 651.0,296.0 658.0,296.0 665.0,296.0 672.0,296.0 679.0,296.0 686.0,296.0 693.0,296.0 700.0,296.0 700,300" fill="url(#gI)"/>
+          <polyline points="0.0,7.2 7.0,7.5 14.0,8.0 21.0,8.6 28.0,9.5 35.0,10.7 42.0,12.3 49.0,14.3 56.0,16.9 63.0,20.3 70.0,24.7 77.0,30.2 84.0,37.3 91.0,46.1 98.0,57.0 105.0,70.2 112.0,85.8 119.0,103.8 126.0,123.7 133.0,145.1 140.0,167.0 147.0,188.5 154.0,208.5 161.0,226.4 168.0,241.6 175.0,254.1 182.0,263.9 189.0,271.5 196.0,277.2 203.0,281.5 210.0,284.7 217.0,287.0 224.0,288.8 231.0,290.1 238.0,291.1 245.0,291.8 252.0,292.4 259.0,292.9 266.0,293.2 273.0,293.5 280.0,293.7 287.0,293.9 294.0,294.1 301.0,294.2 308.0,294.3 315.0,294.4 322.0,294.4 329.0,294.5 336.0,294.5 343.0,294.6 350.0,294.6 357.0,294.7 364.0,294.7 371.0,294.7 378.0,294.7 385.0,294.7 392.0,294.7 399.0,294.8 406.0,294.8 413.0,294.8 420.0,294.8 427.0,294.8 434.0,294.8 441.0,294.8 448.0,294.8 455.0,294.8 462.0,294.8 469.0,294.8 476.0,294.8 483.0,294.8 490.0,294.8 497.0,294.8 504.0,294.8 511.0,294.8 518.0,294.8 525.0,294.8 532.0,294.8 539.0,294.8 546.0,294.8 553.0,294.8 560.0,294.8 567.0,294.8 574.0,294.8 581.0,294.8 588.0,294.8 595.0,294.8 602.0,294.8 609.0,294.8 616.0,294.8 623.0,294.8 630.0,294.8 637.0,294.8 644.0,294.8 651.0,294.8 658.0,294.8 665.0,294.8 672.0,294.8 679.0,294.8 686.0,294.8 693.0,294.8 700.0,294.8" fill="none" stroke="#4f8df7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="0.0,295.1 7.0,295.1 14.0,294.9 21.0,294.6 28.0,294.2 35.0,293.6 42.0,292.9 49.0,291.9 56.0,290.7 63.0,289.1 70.0,287.1 77.0,284.5 84.0,281.3 91.0,277.4 98.0,272.7 105.0,267.3 112.0,261.1 119.0,254.6 126.0,248.0 133.0,241.9 140.0,236.9 147.0,233.7 154.0,232.5 161.0,233.6 168.0,236.7 175.0,241.4 182.0,247.2 189.0,253.4 196.0,259.6 203.0,265.4 210.0,270.6 217.0,275.2 224.0,279.2 231.0,282.4 238.0,285.1 245.0,287.3 252.0,289.1 259.0,290.5 266.0,291.6 273.0,292.5 280.0,293.2 287.0,293.8 294.0,294.2 301.0,294.6 308.0,294.9 315.0,295.1 322.0,295.3 329.0,295.4 336.0,295.5 343.0,295.6 350.0,295.7 357.0,295.7 364.0,295.8 371.0,295.8 378.0,295.9 385.0,295.9 392.0,295.9 399.0,295.9 406.0,295.9 413.0,295.9 420.0,295.9 427.0,296.0 434.0,296.0 441.0,296.0 448.0,296.0 455.0,296.0 462.0,296.0 469.0,296.0 476.0,296.0 483.0,296.0 490.0,296.0 497.0,296.0 504.0,296.0 511.0,296.0 518.0,296.0 525.0,296.0 532.0,296.0 539.0,296.0 546.0,296.0 553.0,296.0 560.0,296.0 567.0,296.0 574.0,296.0 581.0,296.0 588.0,296.0 595.0,296.0 602.0,296.0 609.0,296.0 616.0,296.0 623.0,296.0 630.0,296.0 637.0,296.0 644.0,296.0 651.0,296.0 658.0,296.0 665.0,296.0 672.0,296.0 679.0,296.0 686.0,296.0 693.0,296.0 700.0,296.0" fill="none" stroke="#f2b84b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="0.0,295.7 7.0,295.5 14.0,295.3 21.0,295.0 28.0,294.7 35.0,294.3 42.0,293.8 49.0,293.1 56.0,292.2 63.0,291.1 70.0,289.6 77.0,287.6 84.0,285.2 91.0,282.1 98.0,278.2 105.0,273.5 112.0,267.8 119.0,261.1 126.0,253.5 133.0,245.2 140.0,236.4 147.0,227.8 154.0,219.7 161.0,212.7 168.0,207.2 175.0,203.7 182.0,202.1 189.0,202.4 196.0,204.4 203.0,207.8 210.0,212.3 217.0,217.5 224.0,223.3 231.0,229.2 238.0,235.1 245.0,240.9 252.0,246.4 259.0,251.6 266.0,256.4 273.0,260.9 280.0,264.9 287.0,268.6 294.0,271.9 301.0,274.8 308.0,277.4 315.0,279.7 322.0,281.8 329.0,283.6 336.0,285.2 343.0,286.6 350.0,287.8 357.0,288.9 364.0,289.8 371.0,290.6 378.0,291.3 385.0,291.9 392.0,292.5 399.0,292.9 406.0,293.3 413.0,293.7 420.0,294.0 427.0,294.3 434.0,294.5 441.0,294.7 448.0,294.9 455.0,295.0 462.0,295.2 469.0,295.3 476.0,295.4 483.0,295.5 490.0,295.5 497.0,295.6 504.0,295.6 511.0,295.7 518.0,295.7 525.0,295.8 532.0,295.8 539.0,295.8 546.0,295.9 553.0,295.9 560.0,295.9 567.0,295.9 574.0,295.9 581.0,295.9 588.0,295.9 595.0,295.9 602.0,296.0 609.0,296.0 616.0,296.0 623.0,296.0 630.0,296.0 637.0,296.0 644.0,296.0 651.0,296.0 658.0,296.0 665.0,296.0 672.0,296.0 679.0,296.0 686.0,296.0 693.0,296.0 700.0,296.0" fill="none" stroke="#c8f43a" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="0.0,296.0 7.0,295.9 14.0,295.9 21.0,295.7 28.0,295.6 35.0,295.3 42.0,295.1 49.0,294.7 56.0,294.2 63.0,293.5 70.0,292.7 77.0,291.6 84.0,290.2 91.0,288.4 98.0,286.0 105.0,283.0 112.0,279.3 119.0,274.6 126.0,268.8 133.0,261.9 140.0,253.6 147.0,244.1 154.0,233.3 161.0,221.3 168.0,208.4 175.0,194.8 182.0,180.8 189.0,166.8 196.0,152.8 203.0,139.3 210.0,126.4 217.0,114.2 224.0,102.8 231.0,92.3 238.0,82.7 245.0,74.0 252.0,66.1 259.0,59.0 266.0,52.7 273.0,47.1 280.0,42.1 287.0,37.7 294.0,33.8 301.0,30.4 308.0,27.4 315.0,24.8 322.0,22.5 329.0,20.5 336.0,18.8 343.0,17.2 350.0,15.9 357.0,14.8 364.0,13.7 371.0,12.9 378.0,12.1 385.0,11.5 392.0,10.9 399.0,10.4 406.0,10.0 413.0,9.6 420.0,9.3 427.0,9.0 434.0,8.7 441.0,8.5 448.0,8.3 455.0,8.2 462.0,8.1 469.0,7.9 476.0,7.8 483.0,7.7 490.0,7.7 497.0,7.6 504.0,7.5 511.0,7.5 518.0,7.4 525.0,7.4 532.0,7.4 539.0,7.3 546.0,7.3 553.0,7.3 560.0,7.3 567.0,7.3 574.0,7.3 581.0,7.2 588.0,7.2 595.0,7.2 602.0,7.2 609.0,7.2 616.0,7.2 623.0,7.2 630.0,7.2 637.0,7.2 644.0,7.2 651.0,7.2 658.0,7.2 665.0,7.2 672.0,7.2 679.0,7.2 686.0,7.2 693.0,7.2 700.0,7.2" fill="none" stroke="#35c3c9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#6f8597" font-family="Manrope, sans-serif" font-size="10.5" font-weight="700">
+            <text x="2" y="316">Día 0</text><text x="132" y="316">30</text><text x="272" y="316">60</text>
+            <text x="412" y="316">90</text><text x="546" y="316">120</text><text x="668" y="316">150</text>
+          </g>
+        </svg>
+      </div>
+      <div class="subrow">
+        <div class="subcard"><div class="k">Datos</div><div class="v">WHO GHO <small>+ Outbreak News</small></div></div>
+        <div class="subcard"><div class="k">Backend</div><div class="v">Flask <small>+ MySQL</small></div></div>
+        <div class="subcard"><div class="k">Frontend</div><div class="v">Angular 19 <small>+ TypeScript</small></div></div>
+      </div>
+    </main>
+    <aside class="side right">
+      <div>
+        <div class="label">Modelo epidémico</div>
+        <div class="seg"><span>SIR</span><span class="on">SEIR</span><span>SEIRS</span></div>
+      </div>
+      <div>
+        <div class="label">Parámetros de entrada</div>
+        <div class="param"><span><b>P</b> · Población</span><em>100.000</em></div>
+        <div class="param"><span><b>E₀</b> · Expuestos</span><em>12</em></div>
+        <div class="param"><span><b>I₀</b> · Infecciosos</span><em>3</em></div>
+        <div class="param"><span><b>β</b> · Infección</span><em>0,45</em></div>
+        <div class="param"><span><b>γ</b> · Recuperación</span><em>0,10</em></div>
+        <div class="param"><span><b>t</b> · Días</span><em>120</em></div>
+      </div>
+      <div class="spacer"></div>
+      <div>
+        <div class="btn primary">Guardar simulación</div>
+        <div class="btn ghost">Ver historial por usuario</div>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

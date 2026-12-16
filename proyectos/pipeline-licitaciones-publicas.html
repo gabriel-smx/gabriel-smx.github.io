@@ -1,0 +1,209 @@
+<!doctype html>
+<!-- Página generada desde scripts/build_cases.py. Para cambiar un texto, edítalo ahí y vuelve a ejecutarlo. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pipeline de licitaciones públicas | Gabriel Bartomeu</title>
+  <meta name="description" content="Caso de estudio: pipeline en Node.js y Python que filtra 50.370 registros de contratación pública y genera dossieres auditables con citas a PCAP y PPT.">
+  <meta name="author" content="Gabriel Bartomeu Hrybaila">
+  <meta name="theme-color" content="#f3efe4">
+  <link rel="canonical" href="https://gabriel-smx.github.io/proyectos/pipeline-licitaciones-publicas.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Gabriel Bartomeu · Portafolio">
+  <meta property="og:url" content="https://gabriel-smx.github.io/proyectos/pipeline-licitaciones-publicas.html">
+  <meta property="og:title" content="Pipeline de licitaciones públicas | Gabriel Bartomeu">
+  <meta property="og:description" content="Caso de estudio: pipeline en Node.js y Python que filtra 50.370 registros de contratación pública y genera dossieres auditables con citas a PCAP y PPT.">
+  <meta property="og:image" content="https://gabriel-smx.github.io/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pipeline de licitaciones públicas | Gabriel Bartomeu">
+  <meta name="twitter:description" content="Caso de estudio: pipeline en Node.js y Python que filtra 50.370 registros de contratación pública y genera dossieres auditables con citas a PCAP y PPT.">
+  <meta name="twitter:image" content="https://gabriel-smx.github.io/assets/og-cover.png">
+
+  <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('gb-theme');
+        if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Gabriel Bartomeu — Inicio">
+        <span class="brand-mark" aria-hidden="true">GB</span>
+        <span class="brand-text">
+          <span class="brand-name">Gabriel Bartomeu</span>
+          <span class="brand-role">Desarrollador web</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <a href="../index.html#proyectos">Proyectos</a>
+        <a href="../index.html#sobre-mi">Sobre mí</a>
+        <a href="../index.html#experiencia">Trayectoria</a>
+        <a href="../index.html#contacto">Contacto</a>
+        <a class="btn btn--primary mobile-nav-cta" href="../assets/cv/Gabriel_Bartomeu_CV.pdf" download>Descargar CV</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--primary btn--sm header-cv" href="../assets/cv/Gabriel_Bartomeu_CV.pdf" download>
+          Descargar CV
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+        </a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Cambiar a tema oscuro" title="Cambiar a tema oscuro">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menú">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="container">
+        <a class="case-back" href="../index.html#proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Volver al portafolio</a>
+        <p class="kicker"><span class="num">Caso 01</span> Datos y automatización · Reto técnico</p>
+        <h1 id="case-title">De 50.370 registros a <em>5 expedientes auditables.</em></h1>
+        <p class="case-lead">Pipeline de recuperación, filtrado y análisis de licitaciones públicas del 24 de noviembre de 2026 relacionadas con desarrollo web, software e IA, con un presupuesto base inferior a 70.000 € sin IVA.</p>
+        <dl class="case-meta"><div><dt>Rol</dt><dd>Desarrollo y análisis de datos · reto individual</dd></div><div><dt>Año</dt><dd>Noviembre 2026</dd></div><div><dt>Stack</dt><dd>Node.js, JavaScript, Python, pypdf, Socrata / PSCP</dd></div><div><dt>Estado</dt><dd>Entrega completada · resultados verificados</dd></div></dl>
+        
+        <figure class="case-visual">
+          <img src="../assets/img/projects/pipeline-licitaciones-cover.webp" alt="Portada del pipeline de licitaciones públicas: embudo de 50.370 registros a 5 expedientes auditables y ficha del expediente CONMIX-0310/2026" width="1440" height="900">
+          <figcaption>Resumen visual del pipeline y de la ficha CONMIX-0310/2026. Datos públicos de PSCP Cataluña; cobertura parcial verificada.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="case-body">
+      <div class="container case-layout">
+        <nav class="case-toc" aria-label="Contenido del caso"><span class="label">En esta página</span><a href="#reto">El reto</a><a href="#solucion">La solución</a><a href="#resultados">Resultados</a><a href="#stack">Stack y arquitectura</a><a href="#limites">Límites y aprendizaje</a></nav>
+        <div class="case-content">
+          <section class="case-block" id="reto">
+            <p class="kicker"><span class="num">01</span> El reto</p>
+            <h2>Encontrar licitaciones reales sin inventar un solo dato.</h2>
+            <p>El objetivo era localizar las licitaciones publicadas por primera vez el <strong>24/11/2026</strong> en España sobre desarrollo web, software o IA, con un PBL sin IVA estrictamente inferior a <strong>70.000 €</strong>, y extraer de cada una cuatro bloques: qué piden, cuánto pagan, cómo se valora la oferta y cuándo cierra.</p>
+            <p>Los feeds estatales de PLACSP (643, 1044 y 1143) respondían con bloqueo y el ZIP histórico de 330 MB presentaba anomalías estructurales que impedían su descompresión con herramientas estándar. El único export real disponible era el de <strong>PSCP Cataluña (Socrata)</strong>: 109 MB, 50.370 registros legibles y la última línea truncada.</p>
+            <div class="callout callout--warn">
+              <span class="mark" aria-hidden="true">!</span>
+              <p><strong>Regla del proyecto:</strong> ningún dato se inventa. Si una variable no está definida en los pliegos o una fecha tiene matiz, se reproduce la fórmula literal y se marca la salvedad. La entrega es una base verificada de Cataluña, no la lista completa de España.</p>
+            </div>
+          </section>
+
+          <section class="case-block" id="solucion">
+            <p class="kicker"><span class="num">02</span> La solución</p>
+            <h2>Un pipeline modular, del export bruto al dossier citado.</h2>
+            <p>El proyecto separa fuentes, parsers, normalización, clasificación y generación de informes. Cada paso conserva el original, deja trazabilidad y puede probarse por separado.</p>
+            <ol class="steps">
+              <li><b>Ingesta tolerante.</b> Parser Socrata que lee 50.370 registros aunque el último esté truncado, conserva el SHA-256 del export original y no modifica el fichero fuente.</li>
+              <li><b>Normalización y filtro.</b> Filtra anuncios por fecha de publicación del 24/11/2026, deduplica por órgano + expediente conservando lotes y aplica el umbral PBL sin IVA &lt; 70.000 € (el valor exacto de 70.000 € queda excluido).</li>
+              <li><b>Clasificación explicable.</b> Combina códigos CPV y palabras clave; los casos dudosos se etiquetan aparte. Se revisaron manualmente los 26 expedientes que no pasaron el filtro amplio: 0 falsos negativos.</li>
+              <li><b>Validación oficial y pliegos.</b> Los 5 candidatos se contrastaron con el JSON oficial de PSCP. Se descargaron PCAP, PPT y anuncios, y se extrajo el texto página a página con pypdf (63 páginas de PCAP y 47 de PPT en CONMIX, entre otros).</li>
+              <li><b>Dossier trazable.</b> Cada ficha cita la fuente exacta (documento y página) y deja explícitos los matices: el expediente 006_26001719 se publicó en DOUE el 23/11 y en PSCP el 24/11; la fórmula de Tarragona no define Om ni P.</li>
+            </ol>
+          </section>
+
+          <section class="case-block" id="resultados">
+            <p class="kicker"><span class="num">03</span> Resultados</p>
+            <h2>El embudo completo, desde el export bruto hasta la ficha.</h2>
+            <div class="funnel" role="img" aria-label="Embudo de filtrado: 50.370 registros parseados, 229 anuncios del 24/11/2026, 108 expedientes únicos, 39 con PBL sin IVA menor de 70.000 euros y 5 candidatos core">
+              <div class="funnel-row"><span class="lbl">Registros PSCP parseados</span><span class="funnel-track"><span class="funnel-bar" style="width:100%"></span></span><span class="val">50.370</span></div>
+              <div class="funnel-row"><span class="lbl">Anuncios del 24/11/2026</span><span class="funnel-track"><span class="funnel-bar" style="width:62%"></span></span><span class="val">229</span></div>
+              <div class="funnel-row"><span class="lbl">Expedientes únicos</span><span class="funnel-track"><span class="funnel-bar" style="width:49%"></span></span><span class="val">108</span></div>
+              <div class="funnel-row"><span class="lbl">PBL sin IVA &lt; 70.000 €</span><span class="funnel-track"><span class="funnel-bar" style="width:35%"></span></span><span class="val">39</span></div>
+              <div class="funnel-row hot"><span class="lbl">Candidatos core revisados</span><span class="funnel-track"><span class="funnel-bar" style="width:24%"></span></span><span class="val">5</span></div>
+            </div>
+            <div class="metric-grid">
+              <div class="metric-card"><b>5</b><span>fichas completas con los cuatro bloques extraídos</span></div>
+              <div class="metric-card"><b>77</b><span>tests en verde: 51 MVP + 16 PSCP + 10 dossier</span></div>
+              <div class="metric-card"><b>18/18</b><span>enlaces con HTTP 200 comprobados el 30/11/2026</span></div>
+              <div class="metric-card"><b>8/8</b><span>PDFs con MD5 coincidente con el hash oficial de PSCP</span></div>
+            </div>
+            <p style="margin-top:22px">Además se revisaron 26 expedientes no temáticos sin falsos negativos, se clasificaron 3 dudosos con motivo explícito y se documentaron 31 descartes. Los cinco candidatos fueron CONMIX-0310/2026 (Ajuntament de Reus), 2611MS04 (CCMA), 914787/26 (Àrea Metropolitana de Barcelona), 8004330008-2026-0011604 (Diputació de Tarragona) y 006_26001719 (Institut de Cultura de Barcelona).</p>
+            <figure class="case-gallery" style="grid-template-columns:1fr">
+              <figure class="wide">
+                <img src="../assets/img/projects/pipeline-licitaciones-report.webp" width="1440" height="1000" alt="Extracto del entregable del pipeline de licitaciones públicas con la tabla de resultados del filtro y los cinco candidatos" loading="lazy">
+                <figcaption>Extracto del entregable final: aviso de alcance, métricas del filtro y tabla de candidatos con presupuesto y fecha de cierre.</figcaption>
+              </figure>
+            </figure>
+          </section>
+
+          <section class="case-block" id="stack">
+            <p class="kicker"><span class="num">04</span> Stack y arquitectura</p>
+            <h2>JavaScript para orquestar, Python para leer los pliegos.</h2>
+            <p>Sin frameworks pesados: Node.js para el pipeline y Python con pypdf para extraer el texto de los PDF oficiales. Los datos originales se conservan sin modificar.</p>
+            <div class="tags">
+              <span class="tag">Node.js</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">pypdf</span><span class="tag">Socrata / PSCP</span><span class="tag">JSON</span><span class="tag">Markdown</span>
+            </div>
+            <div class="file-grid">
+              <div class="file-item"><code>src/parsers/socrata_parser.js</code><span>Parser tolerante del export Socrata.</span></div>
+              <div class="file-item"><code>src/sources/pscp_catalunya.js</code><span>Conector de la fuente PSCP Cataluña.</span></div>
+              <div class="file-item"><code>src/normalization/pscp_mapper.js</code><span>Normalización de fechas, importes, CPV y lotes.</span></div>
+              <div class="file-item"><code>src/normalization/theme_classifier.js</code><span>Clasificación por CPV + palabras clave y revisión manual.</span></div>
+              <div class="file-item"><code>src/pipeline/pscp_phase1.js</code><span>Orquestación del filtro y generación de informes.</span></div>
+              <div class="file-item"><code>tools/pdf_extract.py</code><span>Extracción de texto página a página con pypdf.</span></div>
+              <div class="file-item"><code>tests/test_pscp.js</code><span>16 tests del pipeline PSCP.</span></div>
+              <div class="file-item"><code>tests/test_conmix_dossier.js</code><span>10 tests del dossier y sus citas.</span></div>
+            </div>
+          </section>
+
+          <section class="case-block" id="limites">
+            <p class="kicker"><span class="num">05</span> Límites y aprendizaje</p>
+            <h2>Lo que queda fuera también forma parte de la entrega.</h2>
+            <ul class="clean">
+              <li><strong>Cobertura:</strong> solo Cataluña (PSCP). PLACSP estatal no se pudo recuperar; no se afirma que sean todas las licitaciones de España.</li>
+              <li><strong>Trazabilidad:</strong> los datos ausentes se marcan como pendientes; no se completan umbrales ni variables por intuición.</li>
+              <li><strong>Salvedades documentales:</strong> se documentan el matiz DOUE/PSCP de 006_26001719 y las variables no definidas en la fórmula de Tarragona.</li>
+              <li><strong>Aprendizaje:</strong> separar fuente, parser, normalización y clasificación hace que cada decisión sea auditable y que los tests cubran lógica de negocio real.</li>
+            </ul>
+            <div class="callout callout--lime">
+              <span class="mark" aria-hidden="true">✓</span>
+              <p><strong>Lo que me llevo:</strong> trabajar con datos públicos sucios, documentar lo que queda fuera y entregar algo que se puede comprobar con tests. Y que decir «no lo sé» también es una respuesta válida.</p>
+            </div>
+          </section>
+        <div class="next-project">
+          <a class="next-link" href="hashforge.html">
+            <span><span class="small">Siguiente proyecto · 02</span><span class="name">HashForge — Web corporativa y portal</span></span>
+            <span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand"><span class="brand-mark" aria-hidden="true">GB</span> © 2026 Gabriel Bartomeu</span>
+      <div class="footer-links">
+        <a href="../index.html#proyectos">Proyectos</a>
+        <a href="../index.html#sobre-mi">Sobre mí</a>
+        <a href="../index.html#experiencia">Trayectoria</a>
+        <a href="https://github.com/gabriel-smx" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../assets/cv/Gabriel_Bartomeu_CV.pdf" download>CV</a>
+      </div>
+      <span>Hecho por mí, con HTML, CSS, JS y un poco de IA</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<!-- Página generada desde scripts/build_cases.py. Para cambiar un texto, edítalo ahí y vuelve a ejecutarlo. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MedView3D · Visualizador y editor de imágenes médicas NIfTI | Gabriel Bartomeu</title>
+  <meta name="description" content="Caso de estudio de MedView3D: aplicación web en Python y Streamlit para visualizar volúmenes médicos NIfTI y crear máscaras de segmentación.">
+  <meta name="author" content="Gabriel Bartomeu Hrybaila">
+  <meta name="theme-color" content="#f3efe4">
+  <link rel="canonical" href="https://gabriel-smx.github.io/proyectos/medview3d.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Gabriel Bartomeu · Portafolio">
+  <meta property="og:url" content="https://gabriel-smx.github.io/proyectos/medview3d.html">
+  <meta property="og:title" content="MedView3D · Visualizador y editor de imágenes médicas NIfTI | Gabriel Bartomeu">
+  <meta property="og:description" content="Caso de estudio de MedView3D: aplicación web en Python y Streamlit para visualizar volúmenes médicos NIfTI y crear máscaras de segmentación.">
+  <meta property="og:image" content="https://gabriel-smx.github.io/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MedView3D · Visualizador y editor de imágenes médicas NIfTI | Gabriel Bartomeu">
+  <meta name="twitter:description" content="Caso de estudio de MedView3D: aplicación web en Python y Streamlit para visualizar volúmenes médicos NIfTI y crear máscaras de segmentación.">
+  <meta name="twitter:image" content="https://gabriel-smx.github.io/assets/og-cover.png">
+
+  <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('gb-theme');
+        if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Gabriel Bartomeu — Inicio">
+        <span class="brand-mark" aria-hidden="true">GB</span>
+        <span class="brand-text">
+          <span class="brand-name">Gabriel Bartomeu</span>
+          <span class="brand-role">Desarrollador web</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <a href="../index.html#proyectos">Proyectos</a>
+        <a href="../index.html#sobre-mi">Sobre mí</a>
+        <a href="../index.html#experiencia">Trayectoria</a>
+        <a href="../index.html#contacto">Contacto</a>
+        <a class="btn btn--primary mobile-nav-cta" href="../assets/cv/Gabriel_Bartomeu_CV.pdf" download>Descargar CV</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--primary btn--sm header-cv" href="../assets/cv/Gabriel_Bartomeu_CV.pdf" download>
+          Descargar CV
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+        </a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Cambiar a tema oscuro" title="Cambiar a tema oscuro">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menú">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="container">
+        <a class="case-back" href="../index.html#proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Volver al portafolio</a>
+        <p class="kicker"><span class="num">Caso 04</span> Bioinformática y datos · Proyecto académico</p>
+        <h1 id="case-title">MedView3D: imágenes médicas en el navegador, <em>con máscaras editables.</em></h1>
+        <p class="case-lead">Aplicación web en Python y Streamlit para visualizar volúmenes médicos NIfTI (.nii / .nii.gz), revisar fases y cortes, anotar hallazgos y crear máscaras de segmentación sin salir del navegador.</p>
+        <dl class="case-meta"><div><dt>Rol</dt><dd>Desarrollo de aplicación · proyecto académico DAW</dd></div><div><dt>Año</dt><dd>2025 — 2026</dd></div><div><dt>Stack</dt><dd>Python, Streamlit, NumPy, NiBabel, Pillow</dd></div><div><dt>Código</dt><dd><a href="https://github.com/gabriel-smx/medview3d" target="_blank" rel="noopener noreferrer">github.com/gabriel-smx/medview3d</a></dd></div></dl>
+        
+        <figure class="case-visual">
+          <img src="../assets/img/projects/medview3d-cover.webp" alt="Interfaz de MedView3D con un corte cardíaco, una máscara de segmentación resaltada y herramientas de edición" width="1440" height="900">
+          <figcaption>Mockup ilustrativo de la interfaz construido a partir de un volumen NIfTI real de ejemplo (patient0002); no es una captura literal de la aplicación.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="case-body">
+      <div class="container case-layout">
+        <nav class="case-toc" aria-label="Contenido del caso"><span class="label">En esta página</span><a href="#reto">El reto</a><a href="#funciones">Funcionalidades</a><a href="#stack">Stack y arquitectura</a><a href="#aprendizaje">Aprendizaje</a></nav>
+        <div class="case-content">
+          <section class="case-block" id="reto">
+            <p class="kicker"><span class="num">01</span> El reto</p>
+            <h2>Llevar un flujo de imagen médica a una aplicación web sencilla.</h2>
+            <p>El proyecto nace del perfil de Bioinformática del ciclo DAW: aplicar desarrollo web a un flujo real de revisión de imágenes médicas. Había que permitir cargar volúmenes <strong>NIfTI</strong>, navegar por sus fases y cortes, ajustar la visualización y anotar máscaras directamente en el navegador, exportándolas después en el mismo formato.</p>
+            <p>La herramienta está pensada para revisar datasets, marcar cortes relevantes y crear o corregir segmentaciones sin depender de software de escritorio.</p>
+          </section>
+
+          <section class="case-block" id="funciones">
+            <p class="kicker"><span class="num">02</span> Funcionalidades</p>
+            <h2>Visualizar, anotar y exportar.</h2>
+            <ul class="clean">
+              <li><strong>Carga de volúmenes</strong> <code>.nii</code> y <code>.nii.gz</code> y lectura de datos con NiBabel y NumPy.</li>
+              <li><strong>Navegación por fases y cortes</strong>, con ajuste de brillo y contraste para revisar tejidos y bordes.</li>
+              <li><strong>Marcado de cortes relevantes</strong> y comentarios para dejar constancia de la revisión.</li>
+              <li><strong>Editor de máscaras</strong> con pincel, borrador y polígono, además de importación de máscaras existentes.</li>
+              <li><strong>Exportación de máscaras</strong> por corte o por volumen en formato NIfTI y resumen de anotaciones.</li>
+            </ul>
+            <div class="callout callout--lime">
+              <span class="mark" aria-hidden="true">✓</span>
+              <p><strong>Enfoque:</strong> interfaz en español, dependencias fijadas y un flujo de trabajo pensado para revisar un volumen de principio a fin: cargar, explorar, anotar y exportar.</p>
+            </div>
+          </section>
+
+          <section class="case-block" id="stack">
+            <p class="kicker"><span class="num">03</span> Stack y arquitectura</p>
+            <h2>Python y Streamlit, con el canvas bien sujeto.</h2>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">NumPy</span><span class="tag">NiBabel</span><span class="tag">Pillow</span><span class="tag">streamlit-drawable-canvas</span>
+            </div>
+            <div class="file-grid">
+              <div class="file-item"><code>medview/medview.py</code><span>Aplicación principal: carga, visor, editor de máscaras y exportación.</span></div>
+              <div class="file-item"><code>medview/requirements.txt</code><span>Dependencias fijadas para evitar incompatibilidades del canvas.</span></div>
+              <div class="file-item"><code>medview/readme.md</code><span>Instalación y ejecución con <code>streamlit run</code>.</span></div>
+              <div class="file-item"><code>patient0002.nii</code><span>Volumen de ejemplo para probar la aplicación (no incluido en el repo).</span></div>
+            </div>
+            <p style="margin-top:22px">Se fijaron versiones concretas de Streamlit (1.32) y streamlit-drawable-canvas (0.9.3) porque el canvas fallaba con versiones más recientes. La aplicación está pensada para ejecutarse en local con Python 3.9–3.11. El repositorio incluye instrucciones de instalación y ejecución.</p>
+          </section>
+
+          <section class="case-block" id="aprendizaje">
+            <p class="kicker"><span class="num">04</span> Aprendizaje</p>
+            <h2>Datos con contexto: cuando el código tiene que entender el dominio.</h2>
+            <p>Trabajar con datos médicos reales obliga a pensar en formatos, ejes, fases y en una interfaz clara que no estorbe. Fue el proyecto que conectó mi formación en bioinformática con el desarrollo de aplicaciones web y el que me llevó a cuidar especialmente la visualización y el estado de la interfaz.</p>
+            <p>El código está disponible en <a href="https://github.com/gabriel-smx/medview3d" target="_blank" rel="noopener noreferrer">github.com/gabriel-smx/medview3d</a>.</p>
+          </section>
+        <div class="next-project">
+          <a class="next-link" href="pathowatch.html">
+            <span><span class="small">Siguiente proyecto · 05</span><span class="name">PathoWatch — Vigilancia y modelado de enfermedades</span></span>
+            <span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand"><span class="brand-mark" aria-hidden="true">GB</span> © 2026 Gabriel Bartomeu</span>
+      <div class="footer-links">
+        <a href="../index.html#proyectos">Proyectos</a>
+        <a href="../index.html#sobre-mi">Sobre mí</a>
+        <a href="../index.html#experiencia">Trayectoria</a>
+        <a href="https://github.com/gabriel-smx" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../assets/cv/Gabriel_Bartomeu_CV.pdf" download>CV</a>
+      </div>
+      <span>Hecho por mí, con HTML, CSS, JS y un poco de IA</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

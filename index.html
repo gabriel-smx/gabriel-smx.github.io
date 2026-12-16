@@ -1,0 +1,563 @@
+<!doctype html>
+<!-- Hecho por Gabriel. Sin frameworks ni build: HTML, CSS y JS a pelo,
+     con ayuda de IA para lo repetitivo y revisión mía en cada cambio. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gabriel Bartomeu · Desarrollador web en Terrassa</title>
+  <meta name="description" content="Portafolio de Gabriel Bartomeu, desarrollador web en Terrassa (Barcelona). Mis proyectos personales de web, automatización y datos: puedes abrirlos, probarlos y revisarlos.">
+  <meta name="author" content="Gabriel Bartomeu Hrybaila">
+  <meta name="theme-color" content="#f3efe4">
+  <link rel="canonical" href="https://gabriel-smx.github.io/">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Gabriel Bartomeu · Portafolio">
+  <meta property="og:url" content="https://gabriel-smx.github.io/">
+  <meta property="og:title" content="Gabriel Bartomeu · Desarrollador web en Terrassa">
+  <meta property="og:description" content="Mis proyectos personales de web, automatización y datos. Puedes abrirlos, probarlos y revisarlos.">
+  <meta property="og:image" content="https://gabriel-smx.github.io/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gabriel Bartomeu, desarrollador web en Terrassa — Mis proyectos personales.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gabriel Bartomeu · Desarrollador web en Terrassa">
+  <meta name="twitter:description" content="Mis proyectos personales de web, automatización y datos. Puedes abrirlos, probarlos y revisarlos.">
+  <meta name="twitter:image" content="https://gabriel-smx.github.io/assets/og-cover.png">
+
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('gb-theme');
+        if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Gabriel Bartomeu Hrybaila",
+    "jobTitle": "Desarrollador Web Full-Stack",
+    "email": "mailto:gabrielbartomeu.2004@gmail.com",
+    "telephone": "+34648501286",
+    "url": "https://gabriel-smx.github.io/",
+    "sameAs": ["https://github.com/gabriel-smx"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Terrassa", "addressRegion": "Barcelona", "addressCountry": "ES" },
+    "alumniOf": [
+      { "@type": "EducationalOrganization", "name": "INS Provençana" },
+      { "@type": "EducationalOrganization", "name": "INS Castellbisbal" }
+    ],
+    "knowsAbout": ["Desarrollo web", "JavaScript", "TypeScript", "React", "Angular", "Python", "Flask", "Node.js", "SQL", "Accesibilidad web", "Bioinformática"],
+    "knowsLanguage": ["es", "ca", "en", "ru"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Gabriel Bartomeu — Inicio">
+        <span class="brand-mark" aria-hidden="true">GB</span>
+        <span class="brand-text">
+          <span class="brand-name">Gabriel Bartomeu</span>
+          <span class="brand-role">Desarrollador web</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#experiencia">Trayectoria</a>
+        <a href="#contacto">Contacto</a>
+        <a class="btn btn--primary mobile-nav-cta" href="assets/cv/Gabriel_Bartomeu_CV.pdf" download>Descargar CV</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--primary btn--sm header-cv" href="assets/cv/Gabriel_Bartomeu_CV.pdf" download>
+          Descargar CV
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+        </a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Cambiar a tema oscuro" title="Cambiar a tema oscuro">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menú">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Lo primero que se ve -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow-pill"><span class="dot-pulse" aria-hidden="true"></span> Abierto a oportunidades junior y freelance</p>
+            <h1 id="hero-title">
+              <span class="line">Mis proyectos</span>
+              <span class="line"><em>personales.</em></span>
+            </h1>
+            <p class="hero-sub">Soy <strong>Gabriel Bartomeu</strong>, desarrollador web en Terrassa (Barcelona). Hago webs, automatizaciones y herramientas de datos, sobre todo con JavaScript, Python y SQL.</p>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="#proyectos">
+                Ver proyectos
+                <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn--ghost" href="#contacto">
+                Hablemos
+                <svg class="arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+            <div class="hero-proof" aria-label="Resumen del portafolio">
+              <span>5 proyectos propios</span>
+              <span>2 demos que puedes abrir</span>
+              <span>Todo probado antes de subirlo</span>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="browser-frame hero-browser" role="img" aria-label="Captura de la web corporativa HashForge, uno de los proyectos destacados">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">hashforge.demo</span>
+                <span class="browser-spacer"></span>
+              </div>
+              <img src="assets/img/projects/hashforge-home.webp" width="1440" height="900" alt="" fetchpriority="high">
+            </div>
+            <div class="hero-phone" aria-hidden="true">
+              <img src="assets/img/projects/revuelta-movil.webp" width="780" height="1688" alt="">
+            </div>
+            <div class="hero-chip hero-chip--wcag"><small>HashForge · QA</small>75/75 tests · 0 WCAG</div>
+            <div class="hero-chip hero-chip--pipeline"><small>Pipeline de licitaciones públicas</small><b>50.370</b> registros → <b>5</b> casos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="marquee-item">JavaScript</span><span class="marquee-sep"></span>
+            <span class="marquee-item">TypeScript</span><span class="marquee-sep"></span>
+            <span class="marquee-item">React</span><span class="marquee-sep"></span>
+            <span class="marquee-item">Node.js</span><span class="marquee-sep"></span>
+            <span class="marquee-item">Python</span><span class="marquee-sep"></span>
+            <span class="marquee-item">SQL</span><span class="marquee-sep"></span>
+            <span class="marquee-item">Tailwind CSS</span><span class="marquee-sep"></span>
+            <span class="marquee-item">Playwright</span><span class="marquee-sep"></span>
+            <span class="marquee-item">Streamlit</span><span class="marquee-sep"></span>
+            <span class="marquee-item">Accesibilidad WCAG</span><span class="marquee-sep"></span>
+            <span class="marquee-item">Git</span><span class="marquee-sep"></span>
+            <span class="marquee-item">IA aplicada</span><span class="marquee-sep"></span>
+            <span class="marquee-item">Aprender haciendo</span><span class="marquee-sep"></span>
+          </div>
+          <div class="marquee-group">
+            <span class="marquee-item">JavaScript</span><span class="marquee-sep"></span>
+            <span class="marquee-item">TypeScript</span><span class="marquee-sep"></span>
+            <span class="marquee-item">React</span><span class="marquee-sep"></span>
+            <span class="marquee-item">Node.js</span><span class="marquee-sep"></span>
+            <span class="marquee-item">Python</span><span class="marquee-sep"></span>
+            <span class="marquee-item">SQL</span><span class="marquee-sep"></span>
+            <span class="marquee-item">Tailwind CSS</span><span class="marquee-sep"></span>
+            <span class="marquee-item">Playwright</span><span class="marquee-sep"></span>
+            <span class="marquee-item">Streamlit</span><span class="marquee-sep"></span>
+            <span class="marquee-item">Accesibilidad WCAG</span><span class="marquee-sep"></span>
+            <span class="marquee-item">Git</span><span class="marquee-sep"></span>
+            <span class="marquee-item">IA aplicada</span><span class="marquee-sep"></span>
+            <span class="marquee-item">Aprender haciendo</span><span class="marquee-sep"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos: las fichas se abren desde aquí -->
+    <section class="section" id="proyectos" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker"><span class="num">01</span> Proyectos</p>
+          <h2 id="projects-title">Proyectos que puedes abrir, tocar y <em>trastear.</em></h2>
+          <p class="section-lead">Estos son los que más me gustan. En cada ficha cuento de dónde salieron, qué decisiones tomé y qué límites tienen. Si algo no está, lo digo claro.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- 01 Pipeline de licitaciones públicas (featured) -->
+          <article class="project-card project--featured reveal" data-href="proyectos/pipeline-licitaciones-publicas.html">
+            <div class="project-media">
+              <div class="media-plain">
+                <img src="assets/img/projects/pipeline-licitaciones-cover.webp" width="1440" height="900" alt="Portada del pipeline de licitaciones públicas: embudo de 50.370 registros a 5 expedientes auditables y ficha del expediente CONMIX-0310/2026" loading="lazy">
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-num">01</span>
+                <span class="project-cat">Datos y automatización</span>
+              </div>
+              <h3><a href="proyectos/pipeline-licitaciones-publicas.html">Pipeline de licitaciones públicas</a></h3>
+              <p class="project-desc">Convierte 50.370 registros públicos en 5 expedientes fáciles de revisar, con la cita exacta a cada documento. Si un dato falta, se queda marcado como pendiente: aquí no se inventa nada.</p>
+              <div class="project-metrics">
+                <div class="project-metric"><b>50.370 → 5</b><span>registros → candidatos</span></div>
+                <div class="project-metric"><b>77</b><span>tests en verde</span></div>
+                <div class="project-metric"><b>18/18</b><span>enlaces verificados</span></div>
+              </div>
+              <div class="tags">
+                <span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">pypdf</span><span class="tag">Socrata / PSCP</span>
+              </div>
+              <div class="project-foot">
+                <a class="text-link" href="proyectos/pipeline-licitaciones-publicas.html">
+                  Ver cómo lo hice
+                  <span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 HashForge -->
+          <article class="project-card project--half reveal" data-href="proyectos/hashforge.html" style="--delay: 70ms">
+            <div class="project-media">
+              <div class="browser-frame">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">hashforge.demo</span>
+                  <span class="browser-spacer"></span>
+                </div>
+                <img src="assets/img/projects/hashforge-home.webp" width="1440" height="900" alt="Portada de HashForge con el panel de operaciones y el titular sobre hashrate" loading="lazy">
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-num">02</span>
+                <span class="project-cat">Frontend y producto</span>
+              </div>
+              <h3><a href="proyectos/hashforge.html">HashForge</a></h3>
+              <p class="project-sub">Web corporativa y portal de cliente (demo)</p>
+              <p class="project-desc">Web y portal de cliente para una marca ficticia de minería cripto: calculadora de rentabilidad, catálogo de hardware, recursos y panel con gráficas. Una excusa para montar un producto entero de principio a fin.</p>
+              <div class="project-metrics">
+                <div class="project-metric"><b>75/75</b><span>pruebas funcionales</span></div>
+                <div class="project-metric"><b>0</b><span>violaciones WCAG A/AA</span></div>
+                <div class="project-metric"><b>10</b><span>rutas en la SPA</span></div>
+              </div>
+              <div class="tags">
+                <span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Tailwind CSS 4</span>
+              </div>
+              <div class="project-foot">
+                <a class="text-link" href="proyectos/hashforge.html">
+                  Ver cómo lo hice
+                  <span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </a>
+                <a class="live-link" href="https://hashforge-demo.surge.sh/" target="_blank" rel="noopener noreferrer">
+                  Demo en vivo
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 ReVuelta -->
+          <article class="project-card project--half reveal" data-href="proyectos/revuelta.html" style="--delay: 120ms">
+            <div class="project-media">
+              <div class="browser-frame">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">revuelta.demo</span>
+                  <span class="browser-spacer"></span>
+                </div>
+                <img src="assets/img/projects/revuelta-home.webp" width="1440" height="1000" alt="Portada de ReVuelta con el titular «Dale una segunda vuelta a lo que ya no usas» y una moto destacada" loading="lazy">
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-num">03</span>
+                <span class="project-cat">Producto y frontend</span>
+              </div>
+              <h3><a href="proyectos/revuelta.html">ReVuelta</a></h3>
+              <p class="project-sub">Marketplace de segunda mano, sin backend</p>
+              <p class="project-desc">Demo para vender electrónica, motores y herramientas cerca de casa: catálogo con filtros, fichas, favoritos, ofertas y publicación con fotos. Todo va en el navegador, sin backend.</p>
+              <div class="project-metrics">
+                <div class="project-metric"><b>16</b><span>anuncios de ejemplo</span></div>
+                <div class="project-metric"><b>8</b><span>categorías</span></div>
+                <div class="project-metric"><b>0 €</b><span>de infraestructura</span></div>
+              </div>
+              <div class="tags">
+                <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">localStorage</span>
+              </div>
+              <div class="project-foot">
+                <a class="text-link" href="proyectos/revuelta.html">
+                  Ver cómo lo hice
+                  <span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </a>
+                <a class="live-link" href="https://revuelta-demo.surge.sh/" target="_blank" rel="noopener noreferrer">
+                  Demo en vivo
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 MedView3D -->
+          <article class="project-card project--half reveal" data-href="proyectos/medview3d.html">
+            <div class="project-media">
+              <div class="media-plain">
+                <img src="assets/img/projects/medview3d-cover.webp" width="1440" height="900" alt="Interfaz de MedView3D con un corte cardíaco, una máscara de segmentación resaltada y herramientas de edición" loading="lazy">
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-num">04</span>
+                <span class="project-cat">Bioinformática y datos</span>
+              </div>
+              <h3><a href="proyectos/medview3d.html">MedView3D</a></h3>
+              <p class="project-sub">Visualizador y editor de imágenes médicas NIfTI</p>
+              <p class="project-desc">App en Streamlit para mirar imágenes médicas NIfTI por fases y cortes, anotar hallazgos y pintar máscaras con pincel, borrador o polígono. Luego exporta lo que has marcado.</p>
+              <div class="project-metrics">
+                <div class="project-metric"><b>NIfTI</b><span>.nii / .nii.gz</span></div>
+                <div class="project-metric"><b>3</b><span>herramientas de máscara</span></div>
+                <div class="project-metric"><b>Streamlit</b><span>Python + NiBabel</span></div>
+              </div>
+              <div class="tags">
+                <span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">NumPy</span><span class="tag">NiBabel</span><span class="tag">Pillow</span>
+              </div>
+              <div class="project-foot">
+                <a class="text-link" href="proyectos/medview3d.html">
+                  Ver cómo lo hice
+                  <span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </a>
+                <a class="live-link" href="https://github.com/gabriel-smx/medview3d" target="_blank" rel="noopener noreferrer">
+                  Ver en GitHub
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05 Pathowatch -->
+          <article class="project-card project--half project--lime reveal" data-href="proyectos/pathowatch.html" style="--delay: 80ms">
+            <div class="project-media">
+              <div class="media-plain">
+                <img src="assets/img/projects/pathowatch-cover.webp" width="1440" height="900" alt="Portada de PathoWatch: panel de simulación epidémica con curvas SEIR, fuentes de datos de la OMS y parámetros del modelo" loading="lazy">
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-num">05</span>
+                <span class="project-cat">Proyecto académico · 2024–2025 · En equipo</span>
+              </div>
+              <h3><a href="proyectos/pathowatch.html">PathoWatch</a></h3>
+              <p class="project-sub">Vigilancia y modelado de enfermedades infecciosas</p>
+              <p class="project-desc">Proyecto final de DAW (perfil Bioinformática): reúne datos de la OMS, los lleva a mapas y gráficas y deja simular brotes con modelos SIR, SEIR y SEIRS.</p>
+              <div class="project-metrics">
+                <div class="project-metric"><b>Angular 19</b><span>+ Flask y MySQL</span></div>
+                <div class="project-metric"><b>3</b><span>modelos epidémicos</span></div>
+                <div class="project-metric"><b>49</b><span>commits propios en main</span></div>
+              </div>
+              <div class="tags">
+                <span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">Flask</span><span class="tag">MySQL</span><span class="tag">WHO API</span>
+              </div>
+              <div class="project-foot">
+                <a class="text-link" href="proyectos/pathowatch.html">
+                  Ver cómo lo hice
+                  <span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </a>
+                <a class="live-link" href="https://gitlab.com/newtonthapa35/dawbioFinal" target="_blank" rel="noopener noreferrer">
+                  Ver en GitLab
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre mí y cómo trabajo -->
+    <section class="section section--tint" id="sobre-mi" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker"><span class="num">02</span> Sobre mí</p>
+          <h2 id="about-title">Me gusta programar cosas que <em>se entiendan.</em></h2>
+          <p class="section-lead">Un poco de cómo llegué aquí, cómo trabajo y qué puedes esperar de mí.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p>Soy <strong>Gabriel Bartomeu Hrybaila</strong>, de Terrassa. Estudié Desarrollo de Aplicaciones Web (perfil Bioinformática) y antes Sistemas Microinformáticos y Redes, así que llevo unos años moviéndome entre código, sistemas y datos.</p>
+            <p>Pasé por el <strong>Barcelona Supercomputing Center</strong> haciendo páginas web para profesionales médicos y por <strong>Escola Benviure</strong> dando soporte técnico. De ahí me quedo con dos cosas: que las webs se entiendan y que lo que cuento se pueda comprobar.</p>
+            <p>Ahora busco mi primer trabajo como desarrollador <strong>full-stack, frontend o de software junior</strong>. Mientras tanto sigo haciendo proyectos por mi cuenta, probando cosas y apuntando lo que aprendo.</p>
+            <div class="about-cta">
+              <a class="btn btn--ghost" href="assets/cv/Gabriel_Bartomeu_CV.pdf" download>
+                Descargar CV en PDF
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+              </a>
+              <a class="btn btn--ghost" href="https://github.com/gabriel-smx" target="_blank" rel="noopener noreferrer">
+                Ver GitHub
+                <svg class="arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <aside class="facts-card reveal" style="--delay: 100ms" aria-label="Datos rápidos">
+            <div class="facts-head"><span class="dot-pulse" aria-hidden="true"></span> Abierto a oportunidades</div>
+            <dl class="facts">
+              <div class="fact"><dt>Ubicación</dt><dd>Terrassa, Barcelona (España) · Remoto o híbrido</dd></div>
+              <div class="fact"><dt>Formación</dt><dd>CFGS Desarrollo de Aplicaciones Web · perfil Bioinformática</dd></div>
+              <div class="fact"><dt>Idiomas</dt><dd>Español y catalán nativos · Inglés B1 · Ruso A1</dd></div>
+              <div class="fact"><dt>Qué hago</dt><dd>Frontend, automatización, datos y accesibilidad</dd></div>
+              <div class="fact"><dt>Correo</dt><dd><a href="mailto:gabrielbartomeu.2004@gmail.com">gabrielbartomeu.2004@gmail.com</a></dd></div>
+              <div class="fact"><dt>Teléfono</dt><dd><a href="tel:+34648501286">+34 648 501 286</a></dd></div>
+            </dl>
+            <p class="facts-note">También tengo hueco para proyectos freelance pequeños y colaboraciones puntuales.</p>
+          </aside>
+        </div>
+
+        <aside class="personal-note reveal" aria-label="Nota sobre cómo trabajo">
+          <strong>Nota al margen</strong>
+          Uso la IA para ir más rápido en lo repetitivo, pero las decisiones, las pruebas y la revisión final son mías. Si algo no sé explicarlo, es que todavía no está terminado.
+        </aside>
+
+        <div class="toolkit reveal">
+          <div class="tool-card">
+            <h3>Frontend</h3>
+            <div class="tags">
+              <span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Angular</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Tailwind CSS</span><span class="tag">Vite</span>
+            </div>
+          </div>
+          <div class="tool-card">
+            <h3>Backend y datos</h3>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">Node.js</span><span class="tag">Java</span><span class="tag">PHP</span><span class="tag">SQL · MySQL</span><span class="tag">Oracle · PL/SQL</span><span class="tag">Streamlit</span><span class="tag">Bash</span>
+            </div>
+          </div>
+          <div class="tool-card">
+            <h3>Pruebas y accesibilidad</h3>
+            <div class="tags">
+              <span class="tag">Playwright</span><span class="tag">Axe · WCAG A/AA</span><span class="tag">Pruebas funcionales</span><span class="tag">Diseño responsive</span><span class="tag">pypdf</span>
+            </div>
+          </div>
+          <div class="tool-card">
+            <h3>Entorno y herramientas</h3>
+            <div class="tags">
+              <span class="tag">Git</span><span class="tag">GitLab</span><span class="tag">Linux</span><span class="tag">Windows</span><span class="tag">XML · XSLT</span><span class="tag">Office 365</span><span class="tag">NCBI · PubMed</span><span class="tag">IA como apoyo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trabajo y estudios, en orden -->
+    <section class="section" id="experiencia" aria-labelledby="exp-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker"><span class="num">03</span> Trayectoria</p>
+          <h2 id="exp-title">De dónde vengo y <em>qué he aprendido.</em></h2>
+          <p class="section-lead">Dos trabajos muy distintos, dos ciclos y unas cuantas horas de ordenador por el medio.</p>
+        </div>
+
+        <div class="trajectory-grid">
+          <div class="reveal">
+            <h3 class="col-title">Experiencia <span>2 etapas</span></h3>
+            <div class="timeline">
+              <article class="timeline-item">
+                <p class="timeline-date">Septiembre 2025 — Febrero 2026</p>
+                <h3>Desarrollador de páginas web</h3>
+                <p class="timeline-org">Barcelona Supercomputing Center (BSC) · Barcelona</p>
+                <p>Creación de páginas web para profesionales médicos en un entorno de investigación científica.</p>
+              </article>
+              <article class="timeline-item">
+                <p class="timeline-date">Enero 2022 — Junio 2022</p>
+                <h3>Técnico auxiliar informático</h3>
+                <p class="timeline-org">Escola Benviure</p>
+                <p>Soporte de hardware y software, instalación y configuración de sistemas y red, y gestión de incidencias con tickets.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="reveal" style="--delay: 100ms">
+            <h3 class="col-title">Formación <span>2 titulaciones</span></h3>
+            <div class="edu-card">
+              <span class="edu-icon" aria-hidden="true">DAW</span>
+              <div>
+                <p class="edu-date">2022 — 2026</p>
+                <h3>Ciclo Superior de Desarrollo de Aplicaciones Web</h3>
+                <p>Perfil profesional en Bioinformática · INS Provençana, L'Hospitalet de Llobregat</p>
+              </div>
+            </div>
+            <div class="edu-card">
+              <span class="edu-icon" aria-hidden="true">SMX</span>
+              <div>
+                <p class="edu-date">2020 — 2022</p>
+                <h3>Ciclo Medio de Sistemas Microinformáticos y Redes</h3>
+                <p>INS Castellbisbal · Castellbisbal</p>
+              </div>
+            </div>
+            <div class="tags lang-row" aria-label="Idiomas">
+              <span class="tag">Español · nativo</span><span class="tag">Català · natiu</span><span class="tag">English · B1</span><span class="tag">Русский · A1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contact" id="contacto" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card reveal">
+          <p class="kicker"><span class="num">04</span> Contacto</p>
+          <h2 id="contact-title">¿Tienes algo en mente? <em>Hablemos.</em></h2>
+          <p class="contact-lead">Estoy buscando mi primer trabajo como desarrollador junior y también tengo hueco para proyectos freelance pequeños. Si crees que puedo encajar, escríbeme y te contesto lo antes posible.</p>
+          <div class="contact-actions">
+            <a class="btn btn--primary" href="mailto:gabrielbartomeu.2004@gmail.com?subject=Hola%20Gabriel%20%E2%80%94%20contacto%20desde%20tu%20portafolio">
+              Escríbeme un correo
+              <svg class="arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <button class="btn btn--light-ghost" type="button" data-copy-email="gabrielbartomeu.2004@gmail.com">
+              Copiar correo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H16"/></svg>
+            </button>
+            <a class="btn btn--light-ghost" href="assets/cv/Gabriel_Bartomeu_CV.pdf" download>
+              Descargar CV
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+            </a>
+          </div>
+          <div class="contact-meta">
+            <a href="mailto:gabrielbartomeu.2004@gmail.com">gabrielbartomeu.2004@gmail.com</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a href="tel:+34648501286">+34 648 501 286</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a href="https://github.com/gabriel-smx" target="_blank" rel="noopener noreferrer">github.com/gabriel-smx</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <span>Terrassa, Barcelona</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand"><span class="brand-mark" aria-hidden="true">GB</span> © 2026 Gabriel Bartomeu</span>
+      <div class="footer-links">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#experiencia">Trayectoria</a>
+        <a href="https://github.com/gabriel-smx" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="assets/cv/Gabriel_Bartomeu_CV.pdf" download>CV</a>
+      </div>
+      <span>Hecho por mí, con HTML, CSS, JS y un poco de IA</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

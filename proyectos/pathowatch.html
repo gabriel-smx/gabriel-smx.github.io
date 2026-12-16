@@ -1,0 +1,206 @@
+<!doctype html>
+<!-- Página generada desde scripts/build_cases.py. Para cambiar un texto, edítalo ahí y vuelve a ejecutarlo. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PathoWatch · Vigilancia y modelado de enfermedades | Gabriel Bartomeu</title>
+  <meta name="description" content="Caso de estudio de PathoWatch: plataforma full-stack en Angular, Flask y MySQL para consultar datos de la OMS, visualizar enfermedades y simular brotes con modelos SIR, SEIR y SEIRS. Proyecto académico en equipo.">
+  <meta name="author" content="Gabriel Bartomeu Hrybaila">
+  <meta name="theme-color" content="#f3efe4">
+  <link rel="canonical" href="https://gabriel-smx.github.io/proyectos/pathowatch.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Gabriel Bartomeu · Portafolio">
+  <meta property="og:url" content="https://gabriel-smx.github.io/proyectos/pathowatch.html">
+  <meta property="og:title" content="PathoWatch · Vigilancia y modelado de enfermedades | Gabriel Bartomeu">
+  <meta property="og:description" content="Caso de estudio de PathoWatch: plataforma full-stack en Angular, Flask y MySQL para consultar datos de la OMS, visualizar enfermedades y simular brotes con modelos SIR, SEIR y SEIRS. Proyecto académico en equipo.">
+  <meta property="og:image" content="https://gabriel-smx.github.io/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PathoWatch · Vigilancia y modelado de enfermedades | Gabriel Bartomeu">
+  <meta name="twitter:description" content="Caso de estudio de PathoWatch: plataforma full-stack en Angular, Flask y MySQL para consultar datos de la OMS, visualizar enfermedades y simular brotes con modelos SIR, SEIR y SEIRS. Proyecto académico en equipo.">
+  <meta name="twitter:image" content="https://gabriel-smx.github.io/assets/og-cover.png">
+
+  <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('gb-theme');
+        if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Gabriel Bartomeu — Inicio">
+        <span class="brand-mark" aria-hidden="true">GB</span>
+        <span class="brand-text">
+          <span class="brand-name">Gabriel Bartomeu</span>
+          <span class="brand-role">Desarrollador web</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <a href="../index.html#proyectos">Proyectos</a>
+        <a href="../index.html#sobre-mi">Sobre mí</a>
+        <a href="../index.html#experiencia">Trayectoria</a>
+        <a href="../index.html#contacto">Contacto</a>
+        <a class="btn btn--primary mobile-nav-cta" href="../assets/cv/Gabriel_Bartomeu_CV.pdf" download>Descargar CV</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--primary btn--sm header-cv" href="../assets/cv/Gabriel_Bartomeu_CV.pdf" download>
+          Descargar CV
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+        </a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Cambiar a tema oscuro" title="Cambiar a tema oscuro">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menú">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="container">
+        <a class="case-back" href="../index.html#proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Volver al portafolio</a>
+        <p class="kicker"><span class="num">Caso 05</span> Proyecto académico · Full-stack en equipo</p>
+        <h1 id="case-title">PathoWatch: vigilancia y modelado de <em>enfermedades infecciosas.</em></h1>
+        <p class="case-lead">Plataforma web para consultar datos oficiales de la OMS, explorarlos con mapas y gráficas interactivas y simular brotes con modelos epidemiológicos SIR, SEIR y SEIRS. Proyecto final del ciclo DAW (perfil Bioinformática) desarrollado en equipo.</p>
+        <dl class="case-meta"><div><dt>Rol</dt><dd>Desarrollo frontend · proyecto académico en equipo</dd></div><div><dt>Año</dt><dd>2024 — 2025 · Ciclo DAW · Bioinformática</dd></div><div><dt>Stack</dt><dd>Angular 19, TypeScript, Flask, MySQL, JWT, WHO API</dd></div><div><dt>Código</dt><dd><a href="https://gitlab.com/newtonthapa35/dawbioFinal" target="_blank" rel="noopener noreferrer">gitlab.com/newtonthapa35/<wbr>dawbioFinal</a></dd></div></dl>
+                <div class="case-hero-actions">
+          <a class="btn btn--primary btn--sm" href="https://gitlab.com/newtonthapa35/dawbioFinal" target="_blank" rel="noopener noreferrer">Ver repositorio en GitLab <svg class="arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+        <figure class="case-visual">
+          <img src="../assets/img/projects/pathowatch-cover.webp" alt="Mockup ilustrativo de PathoWatch: panel de simulación epidémica con curvas SEIR, fuentes de datos de la OMS y parámetros del modelo" width="1440" height="900">
+          <figcaption>Mockup ilustrativo construido a partir de las funcionalidades del repositorio. Las curvas son esquemáticas y no reproducen una simulación real.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="case-body">
+      <div class="container case-layout">
+        <nav class="case-toc" aria-label="Contenido del caso"><span class="label">En esta página</span><a href="#reto">El reto</a><a href="#funciones">Qué hace</a><a href="#aportacion">Mi aportación</a><a href="#stack">Stack y arquitectura</a><a href="#limites">Límites y aprendizaje</a></nav>
+        <div class="case-content">
+          <section class="case-block" id="reto">
+            <p class="kicker"><span class="num">01</span> El reto</p>
+            <h2>Convertir datos sanitarios oficiales en información útil y simulable.</h2>
+            <p>PathoWatch nace como proyecto final del ciclo de <strong>Desarrollo de Aplicaciones Web</strong> (perfil Bioinformática). El objetivo: construir un sistema de vigilancia y análisis de enfermedades infecciosas que reuniera datos epidemiológicos de fuentes oficiales, los hiciera comprensibles para ciudadanía y profesionales y permitiera lanzar simulaciones con modelos matemáticos.</p>
+            <p>El proyecto lo desarrollamos <strong>en equipo</strong> durante el curso 2024–2025. El repositorio es público en GitLab y conserva todo el histórico de trabajo: <strong>230 commits en la rama principal</strong>, con ramas de desarrollo por integrante y coordinación continua entre backend y frontend.</p>
+            <div class="metric-grid">
+              <div class="metric-card"><b>49</b><span>commits propios en la rama principal</span></div>
+              <div class="metric-card"><b>230</b><span>commits totales del equipo en main</span></div>
+              <div class="metric-card"><b>3</b><span>modelos epidémicos implementados</span></div>
+              <div class="metric-card"><b>3</b><span>fuentes de datos sanitarios integradas</span></div>
+            </div>
+          </section>
+
+          <section class="case-block" id="funciones">
+            <p class="kicker"><span class="num">02</span> Qué hace la plataforma</p>
+            <h2>De los datos de la OMS a la simulación, en un solo lugar.</h2>
+            <ul class="clean">
+              <li><strong>Datos de la OMS:</strong> integración con la API del Global Health Observatory (GHO) y con WHO Outbreak News, además de series históricas de COVID-19 por país.</li>
+              <li><strong>Visualización interactiva:</strong> datos históricos por enfermedad y país, estadísticas gráficas comparativas y mapas mundiales de casos.</li>
+              <li><strong>Noticias de brotes:</strong> lectura de artículos de la OMS y extracción automática de países y enfermedades mencionados mediante un modelo NER con spaCy.</li>
+              <li><strong>Simulador epidémico:</strong> modelos SIR, SEIR y SEIRS con parámetros configurables (población, expuestos, infectados y recuperados iniciales, tasas de infección y recuperación, días) y guardado del histórico por usuario.</li>
+              <li><strong>Cuentas de usuario:</strong> registro con verificación por correo, inicio y cierre de sesión con JWT en cookie httpOnly y rutas protegidas.</li>
+            </ul>
+            <div class="callout callout--lime">
+              <span class="mark" aria-hidden="true">✓</span>
+              <p><strong>Enfoque:</strong> acercar la información epidemiológica a perfiles muy distintos: desde la ciudadanía que consulta el mapa de brotes o las gráficas hasta profesionales que lanzan simulaciones y revisan su histórico.</p>
+            </div>
+          </section>
+
+          <section class="case-block" id="aportacion">
+            <p class="kicker"><span class="num">03</span> Mi aportación</p>
+            <h2>Frontend en Angular: de los datos brutos a pantallas comprensibles.</h2>
+            <p>Dentro del equipo me centré en el <strong>desarrollo frontend</strong>: construir las vistas que convierten los datos y las simulaciones en algo legible y ajustar la integración de la interfaz con la API. Estos son los módulos en los que trabajé según el histórico de commits:</p>
+            <div class="file-grid">
+              <div class="file-item"><code>Disease-Data/historical-data</code><span>Consulta de datos históricos por enfermedad y país.</span></div>
+              <div class="file-item"><code>Data-Visualizacion/graphical-statistics</code><span>Estadísticas gráficas y comparativas.</span></div>
+              <div class="file-item"><code>Article/world-map</code><span>Mapa mundial de casos y brotes.</span></div>
+              <div class="file-item"><code>Article/news-outbreak</code><span>Listado de noticias de brotes de la OMS.</span></div>
+              <div class="file-item"><code>features/epidemic-models</code><span>Vistas de simulación e historial de modelos.</span></div>
+              <div class="file-item"><code>auth/* · components/navbar · about</code><span>Pantallas de acceso y verificación, navegación y presentación.</span></div>
+            </div>
+            <p style="margin-top:22px">También participé en el cambio de la API al entorno local para trabajar contra el backend propio, en la carga de datos de COVID-19, en la estructuración de las vistas de modelos y en una pasada de mejora de diseño y refactor de carpetas al final del proyecto.</p>
+          </section>
+
+          <section class="case-block" id="stack">
+            <p class="kicker"><span class="num">04</span> Stack y arquitectura</p>
+            <h2>Angular 19 al frente, Flask y MySQL detrás.</h2>
+            <p>Una SPA en Angular con Tailwind CSS y librerías de visualización (amCharts, ngx-charts, Leaflet, D3) consume una API REST en Flask con MySQL. La autenticación usa JWT en cookie httpOnly y el código de verificación se envía por correo desde el backend.</p>
+            <div class="tags">
+              <span class="tag">Angular 19</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS 4</span><span class="tag">Flask 3</span><span class="tag">Python 3.12</span><span class="tag">MySQL</span><span class="tag">JWT</span><span class="tag">spaCy</span><span class="tag">amCharts</span><span class="tag">WHO API</span>
+            </div>
+            <div class="file-grid">
+              <div class="file-item"><code>frontend/src/app/</code><span>SPA Angular: auth, datos, visualización, artículos, simulación y componentes.</span></div>
+              <div class="file-item"><code>backend/app/routes.py</code><span>API REST: autenticación, enfermedades, países, artículos, modelos e historial.</span></div>
+              <div class="file-item"><code>backend/app/services.py</code><span>Acceso a MySQL, usuarios, tokens JWT, correo y consultas de datos.</span></div>
+              <div class="file-item"><code>backend/app/EPI_model/calculation.py</code><span>Implementación propia de los modelos SIR, SEIR y SEIRS con validación de parámetros.</span></div>
+              <div class="file-item"><code>backend/app/NER_model/</code><span>Reconocimiento de países y enfermedades en noticias con spaCy.</span></div>
+              <div class="file-item"><code>backend/app/WHOscrape · WHOCOUNTRY</code><span>Descarga, filtrado e ingesta de datos de la OMS en la base de datos.</span></div>
+            </div>
+            <p style="margin-top:22px">La API expone endpoints como <code>/SIR</code>, <code>/SEIR</code>, <code>/SEIRS</code> y sus variantes de simulación, <code>/userHistory</code>, <code>/getDiseasesByName</code>, <code>/getArticlesByCountry</code>, <code>/register</code> o <code>/login</code>.</p>
+          </section>
+
+          <section class="case-block" id="limites">
+            <p class="kicker"><span class="num">05</span> Límites y aprendizaje</p>
+            <h2>Un proyecto académico honesto, con equipo y alcance claros.</h2>
+            <ul class="clean">
+              <li><strong>Proyecto en equipo:</strong> la autoría es compartida; este caso describe el conjunto de la plataforma y señala mi aportación principal en frontend.</li>
+              <li><strong>Sin demo pública:</strong> la aplicación necesita el backend Flask, MySQL y variables de entorno; el código y la documentación están en GitLab.</li>
+              <li><strong>Ámbito académico:</strong> las simulaciones son educativas y no constituyen predicciones sanitarias reales ni asesoramiento médico.</li>
+              <li><strong>Aprendizaje:</strong> trabajar con datos de la OMS y modelos epidemiológicos me permitió unir bioinformática y desarrollo web, y coordinarme con un equipo real usando ramas, merges y revisiones.</li>
+            </ul>
+            <div class="callout callout--lime">
+              <span class="mark" aria-hidden="true">✓</span>
+              <p><strong>Lo que me llevo:</strong> integrar una API REST con datos de la OMS en una SPA Angular, coordinarme con el equipo usando Git y traducir conceptos científicos a algo que se entienda en pantalla.</p>
+            </div>
+            <p style="margin-top:22px">El código completo está disponible en <a href="https://gitlab.com/newtonthapa35/dawbioFinal" target="_blank" rel="noopener noreferrer">gitlab.com/newtonthapa35/dawbioFinal</a>.</p>
+          </section>
+        <div class="next-project">
+          <a class="next-link" href="pipeline-licitaciones-publicas.html">
+            <span><span class="small">Volver al principio · 01</span><span class="name">Pipeline de licitaciones públicas</span></span>
+            <span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand"><span class="brand-mark" aria-hidden="true">GB</span> © 2026 Gabriel Bartomeu</span>
+      <div class="footer-links">
+        <a href="../index.html#proyectos">Proyectos</a>
+        <a href="../index.html#sobre-mi">Sobre mí</a>
+        <a href="../index.html#experiencia">Trayectoria</a>
+        <a href="https://github.com/gabriel-smx" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../assets/cv/Gabriel_Bartomeu_CV.pdf" download>CV</a>
+      </div>
+      <span>Hecho por mí, con HTML, CSS, JS y un poco de IA</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<!-- Página generada desde scripts/build_cases.py. Para cambiar un texto, edítalo ahí y vuelve a ejecutarlo. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HashForge · Web corporativa y portal de cliente (demo) | Gabriel Bartomeu</title>
+  <meta name="description" content="Caso de estudio de HashForge: web corporativa y portal de cliente demo en React, TypeScript y Tailwind, con calculadora de rentabilidad, QA con Playwright y 0 violaciones WCAG.">
+  <meta name="author" content="Gabriel Bartomeu Hrybaila">
+  <meta name="theme-color" content="#f3efe4">
+  <link rel="canonical" href="https://gabriel-smx.github.io/proyectos/hashforge.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Gabriel Bartomeu · Portafolio">
+  <meta property="og:url" content="https://gabriel-smx.github.io/proyectos/hashforge.html">
+  <meta property="og:title" content="HashForge · Web corporativa y portal de cliente (demo) | Gabriel Bartomeu">
+  <meta property="og:description" content="Caso de estudio de HashForge: web corporativa y portal de cliente demo en React, TypeScript y Tailwind, con calculadora de rentabilidad, QA con Playwright y 0 violaciones WCAG.">
+  <meta property="og:image" content="https://gabriel-smx.github.io/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HashForge · Web corporativa y portal de cliente (demo) | Gabriel Bartomeu">
+  <meta name="twitter:description" content="Caso de estudio de HashForge: web corporativa y portal de cliente demo en React, TypeScript y Tailwind, con calculadora de rentabilidad, QA con Playwright y 0 violaciones WCAG.">
+  <meta name="twitter:image" content="https://gabriel-smx.github.io/assets/og-cover.png">
+
+  <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('gb-theme');
+        if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Gabriel Bartomeu — Inicio">
+        <span class="brand-mark" aria-hidden="true">GB</span>
+        <span class="brand-text">
+          <span class="brand-name">Gabriel Bartomeu</span>
+          <span class="brand-role">Desarrollador web</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <a href="../index.html#proyectos">Proyectos</a>
+        <a href="../index.html#sobre-mi">Sobre mí</a>
+        <a href="../index.html#experiencia">Trayectoria</a>
+        <a href="../index.html#contacto">Contacto</a>
+        <a class="btn btn--primary mobile-nav-cta" href="../assets/cv/Gabriel_Bartomeu_CV.pdf" download>Descargar CV</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--primary btn--sm header-cv" href="../assets/cv/Gabriel_Bartomeu_CV.pdf" download>
+          Descargar CV
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+        </a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Cambiar a tema oscuro" title="Cambiar a tema oscuro">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menú">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="container">
+        <a class="case-back" href="../index.html#proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Volver al portafolio</a>
+        <p class="kicker"><span class="num">Caso 02</span> Frontend y producto · Demo</p>
+        <h1 id="case-title">HashForge: una web corporativa que parece <em>producto real.</em></h1>
+        <p class="case-lead">Diseño y desarrollo de la web pública y el portal de cliente de una empresa ficticia de minería cripto. Marketing, calculadora de rentabilidad, catálogo de hardware, recursos, legal y dashboard operativo en una sola SPA.</p>
+        <dl class="case-meta"><div><dt>Rol</dt><dd>Diseño y desarrollo front-end</dd></div><div><dt>Año</dt><dd>Diciembre 2026</dd></div><div><dt>Stack</dt><dd>React 19, TypeScript, Vite 8, Tailwind CSS 4, React Router 7</dd></div><div><dt>Estado</dt><dd>Demo publicada · marca ficticia</dd></div></dl>
+                <div class="case-hero-actions">
+          <a class="btn btn--primary btn--sm" href="https://hashforge-demo.surge.sh/" target="_blank" rel="noopener noreferrer">Abrir demo en vivo <svg class="arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn btn--ghost btn--sm" href="https://github.com/gabriel-smx" target="_blank" rel="noopener noreferrer">Más proyectos en GitHub <svg class="arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+        <figure class="case-visual">
+          <img src="../assets/img/projects/hashforge-home.webp" alt="Portada de HashForge con el panel de operaciones y el titular sobre hashrate" width="1440" height="900">
+          <figcaption>Portada de HashForge. Marca, cifras y testimonios son ficticios; el proyecto es una demostración de producto.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="case-body">
+      <div class="container case-layout">
+        <nav class="case-toc" aria-label="Contenido del caso"><span class="label">En esta página</span><a href="#reto">El reto</a><a href="#construi">Qué construí</a><a href="#qa">QA y accesibilidad</a><a href="#stack">Stack</a><a href="#nota">Nota y aprendizaje</a></nav>
+        <div class="case-content">
+          <section class="case-block" id="reto">
+            <p class="kicker"><span class="num">01</span> El reto</p>
+            <h2>No era una landing: era una pieza de producto completa.</h2>
+            <p>El objetivo era construir la presencia digital de una empresa de minería cripto ficticia con el nivel de acabado de un producto real: varias rutas, estados de carga y error, lógica financiera interactiva, un portal con datos simulados y una base técnica que aguantara una auditoría de accesibilidad y pruebas automatizadas.</p>
+            <p>El resultado es una SPA con <strong>10 rutas</strong> que cubre todo el recorrido: descubrir el servicio, calcular rentabilidad, comparar hardware, leer recursos, contactar y entrar al panel de cliente.</p>
+          </section>
+
+          <section class="case-block" id="construi">
+            <p class="kicker"><span class="num">02</span> Qué construí</p>
+            <h2>Marketing, herramienta y panel en una misma experiencia.</h2>
+            <ul class="clean">
+              <li><strong>Home editorial</strong> con hero animado, panel de operaciones, ticker de mercado, bento de valor, planes, proceso, instalaciones, testimonios, FAQ y CTA de conversión.</li>
+              <li><strong>Calculadora interactiva:</strong> 4 monedas (BTC, LTC, KAS, ETC), 13 equipos de referencia, tarifa energética, comisión de pool, moneda de visualización, desglose de costes, ROI, proyección y ajustes avanzados.</li>
+              <li><strong>Catálogo de hardware</strong> con filtros por algoritmo, búsqueda y ordenación por precio; <strong>centro de recursos</strong> con seis artículos completos, filtros por categoría y navegación contextual.</li>
+              <li><strong>Portal de cliente demo</strong> (<code>/portal</code>): gráficas SVG por rango temporal, filtro de flota, copia de wallet, exportación CSV, alertas y facturación estimada.</li>
+              <li><strong>Formulario de contacto</strong> con validación y prefill desde la calculadora; preferencias de cookies persistentes y cuatro documentos legales.</li>
+              <li><strong>Base técnica:</strong> rutas lazy con code splitting (~117 KB gzip de entrada), metadatos dinámicos por página, Open Graph, manifest, sitemap y robots, error boundary global y fallback sin JavaScript.</li>
+            </ul>
+            <figure class="case-gallery">
+              <figure>
+                <img src="../assets/img/projects/hashforge-portal.webp" width="1440" height="1947" alt="Portal de cliente demo de HashForge con tarjetas de resumen, gráfica de rendimiento, wallet y tabla de flota" loading="lazy">
+                <figcaption>Portal de cliente demo: resumen de flota, rendimiento, wallet, actividad, liquidaciones y facturación.</figcaption>
+              </figure>
+              <figure>
+                <img src="../assets/img/projects/hashforge-calculadora.webp" width="1440" height="900" alt="Página de la calculadora de rentabilidad de HashForge" loading="lazy">
+                <figcaption>Calculadora de rentabilidad: 4 monedas y 13 equipos con datos de referencia.</figcaption>
+              </figure>
+            </figure>
+          </section>
+
+          <section class="case-block" id="qa">
+            <p class="kicker"><span class="num">03</span> QA y accesibilidad</p>
+            <h2>Verificado con Playwright y Axe antes de darlo por terminado.</h2>
+            <div class="metric-grid">
+              <div class="metric-card"><b>75/75</b><span>pruebas funcionales superadas</span></div>
+              <div class="metric-card"><b>0</b><span>violaciones Axe WCAG A/AA en rutas principales</span></div>
+              <div class="metric-card"><b>390 · 768 · 1440</b><span>anchos verificados sin scroll horizontal</span></div>
+              <div class="metric-card"><b>~117 KB</b><span>gzip de entrada gracias al code splitting</span></div>
+            </div>
+            <p style="margin-top:22px">Los scripts de QA comprueban flujos, formularios, filtros, portal y responsive; la auditoría Axe recorre las rutas principales y las capturas visuales cubren escritorio y móvil. También se cuidaron navegación por teclado, atributos <code>aria-*</code>, skip link, foco visible, respeto de <code>prefers-reduced-motion</code> y estados de error.</p>
+          </section>
+
+          <section class="case-block" id="stack">
+            <p class="kicker"><span class="num">04</span> Stack</p>
+            <h2>Tecnología actual, sin librerías de más.</h2>
+            <div class="tags">
+              <span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Vite 8</span><span class="tag">Tailwind CSS 4</span><span class="tag">React Router 7</span><span class="tag">Lucide</span><span class="tag">Playwright</span><span class="tag">Axe</span><span class="tag">oxlint</span>
+            </div>
+            <div class="two-col">
+              <div class="info-card">
+                <p class="label">Producto</p>
+                <h3>Datos tipados y contenido real</h3>
+                <p>Planes, hardware, monedas, FAQs, artículos y legal viven en módulos de datos tipados; las gráficas, mapas e ilustraciones son SVG y CSS propios.</p>
+              </div>
+              <div class="info-card">
+                <p class="label">Calidad</p>
+                <h3>Rendimiento y accesibilidad</h3>
+                <p>Code splitting por ruta, fuentes locales, foco visible, contraste cuidado, fallback sin JS y respeto por las preferencias de movimiento.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="case-block" id="nota">
+            <p class="kicker"><span class="num">05</span> Nota y aprendizaje</p>
+            <h2>Una demo honesta también se diseña.</h2>
+            <div class="callout callout--warn">
+              <span class="mark" aria-hidden="true">!</span>
+              <p><strong>HashForge es una marca ficticia.</strong> Las cifras, testimonios, equipos y pagos son simulados; no se ofrece ningún servicio real de inversión, hosting o minería. El aviso de riesgos y el resto de documentos legales están incluidos dentro de la propia web.</p>
+            </div>
+            <p style="margin-top:22px">Aprendizaje: construir una demo con la misma exigencia que un producto real —accesibilidad, QA y rendimiento— obliga a tomar mejores decisiones de arquitectura y de diseño, y deja un resultado que se puede enseñar sin matices incómodos.</p>
+          </section>
+        <div class="next-project">
+          <a class="next-link" href="revuelta.html">
+            <span><span class="small">Siguiente proyecto · 03</span><span class="name">ReVuelta — Marketplace de segunda mano</span></span>
+            <span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand"><span class="brand-mark" aria-hidden="true">GB</span> © 2026 Gabriel Bartomeu</span>
+      <div class="footer-links">
+        <a href="../index.html#proyectos">Proyectos</a>
+        <a href="../index.html#sobre-mi">Sobre mí</a>
+        <a href="../index.html#experiencia">Trayectoria</a>
+        <a href="https://github.com/gabriel-smx" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../assets/cv/Gabriel_Bartomeu_CV.pdf" download>CV</a>
+      </div>
+      <span>Hecho por mí, con HTML, CSS, JS y un poco de IA</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

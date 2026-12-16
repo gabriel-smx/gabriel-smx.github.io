@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url('../../assets/fonts/bricolage-grotesque.woff2') format('woff2');font-weight:200 800;}
+@font-face{font-family:'Manrope';src:url('../../assets/fonts/manrope.woff2') format('woff2');font-weight:200 800;}
+@font-face{font-family:'Instrument Serif';src:url('../../assets/fonts/instrument-serif-italic.woff2') format('woff2');font-weight:400;font-style:italic;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:'Manrope',sans-serif;background:#10130f;color:#f4f1e8;position:relative;-webkit-font-smoothing:antialiased;padding:52px 56px;display:flex;justify-content:space-between;overflow:hidden}
+.glow{position:absolute;width:620px;height:620px;border-radius:50%;background:#c8f43a;filter:blur(150px);opacity:.18;left:-220px;top:-260px}
+.glow2{position:absolute;width:500px;height:500px;border-radius:50%;background:#5fd5c0;filter:blur(150px);opacity:.12;right:-60px;bottom:-220px}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 35% 45%,#000,transparent 80%)}
+.left{position:relative;z-index:2;width:600px;display:flex;flex-direction:column;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:13px}
+.mark{width:44px;height:44px;border-radius:13px;background:#c8f43a;color:#10130f;display:grid;place-items:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:20px;letter-spacing:-.05em}
+.brand .name{font-family:'Bricolage Grotesque';font-weight:700;font-size:19px;letter-spacing:-.01em}
+.brand .role{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8d9988;margin-top:2px}
+h1{font-family:'Bricolage Grotesque';font-weight:700;font-size:62px;line-height:.98;letter-spacing:-.04em;margin-top:10px}
+h1 em{font-family:'Instrument Serif';font-weight:400;font-style:italic;color:#c8f43a;letter-spacing:-.01em}
+.sub{font-size:17px;line-height:1.5;color:#b3bfae;margin-top:18px;max-width:480px}
+.bottom{display:flex;align-items:center;gap:14px;font-size:13px;color:#8d9988;font-weight:600}
+.bottom b{color:#e9e4d6}
+.right{position:relative;z-index:2;width:500px}
+.browser{position:absolute;right:-90px;top:34px;width:560px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#0a0d0a;box-shadow:0 40px 90px rgba(0,0,0,.6);transform:rotate(-3deg)}
+.browser .bar{height:30px;background:#141a14;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.browser .bar i{width:8px;height:8px;border-radius:50%;background:#3a4436;display:block}
+.browser img{width:100%;display:block}
+.chip{position:absolute;z-index:3;border-radius:14px;background:#f4f1e8;color:#10130f;padding:12px 16px;box-shadow:0 18px 40px rgba(0,0,0,.4);font-weight:800;font-size:13px;line-height:1.2}
+.chip small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6c7568;margin-bottom:3px;font-weight:800}
+.chip.one{left:8px;top:42px;transform:rotate(-3deg)}
+.chip.two{left:-14px;bottom:78px;background:#c8f43a;transform:rotate(2deg)}
+.chip.two small{color:#4a5a14}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="glow2"></div><div class="grid"></div>
+<div class="left">
+  <div>
+    <div class="brand"><span class="mark">GB</span><div><div class="name">Gabriel Bartomeu</div><div class="role">Portafolio · Desarrollo web</div></div></div>
+    <h1 style="margin-top:34px">Mis proyectos<br><em>personales.</em></h1>
+    <p class="sub">Desarrollador web en Terrassa · JavaScript, Python y datos. Proyectos que puedes abrir, probar y revisar.</p>
+  </div>
+  <div class="bottom"><b>gabriel-smx.github.io</b><span>·</span><span>Terrassa, Barcelona</span></div>
+</div>
+<div class="right">
+  <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="../../assets/img/projects/hashforge-home.webp" alt=""></div>
+  <div class="chip one"><small>HashForge · QA</small>75/75 tests · 0 WCAG</div>
+  <div class="chip two"><small>Pipeline de licitaciones públicas</small>50.370 registros → 5 casos</div>
+</div>
+</body>
+</html>

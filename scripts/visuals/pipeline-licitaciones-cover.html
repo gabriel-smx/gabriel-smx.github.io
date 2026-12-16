@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url('../../assets/fonts/bricolage-grotesque.woff2') format('woff2');font-weight:200 800;font-style:normal;}
+@font-face{font-family:'Manrope';src:url('../../assets/fonts/manrope.woff2') format('woff2');font-weight:200 800;font-style:normal;}
+@font-face{font-family:'Instrument Serif';src:url('../../assets/fonts/instrument-serif-italic.woff2') format('woff2');font-weight:400;font-style:italic;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:'Manrope',sans-serif;background:#0b0f0b;color:#f2f0e6;position:relative;-webkit-font-smoothing:antialiased}
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse at 40% 40%,#000 20%,transparent 78%)}
+.glow{position:absolute;width:760px;height:760px;border-radius:50%;filter:blur(120px);opacity:.22;background:#c8f43a;left:-240px;top:-260px}
+.glow2{position:absolute;width:560px;height:560px;border-radius:50%;filter:blur(130px);opacity:.16;background:#3ad6a0;right:-120px;bottom:-220px}
+.wrap{position:relative;z-index:2;padding:56px 68px;height:100%;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#c8f43a;border:1px solid rgba(200,244,58,.35);background:rgba(200,244,58,.07);border-radius:999px;padding:10px 18px}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:#c8f43a;box-shadow:0 0 14px #c8f43a}
+.top .meta{font-size:14px;letter-spacing:.08em;color:#9aa696;text-transform:uppercase;font-weight:600}
+.main{flex:1;display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;padding-top:10px}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.22em;color:#8e9a89;text-transform:uppercase;margin-bottom:18px}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:78px;line-height:.98;letter-spacing:-.035em}
+h1 em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:#c8f43a;letter-spacing:-.01em}
+.sub{margin-top:22px;font-size:19px;line-height:1.55;color:#b6c0b1;max-width:600px}
+.funnel{margin-top:34px;display:flex;flex-direction:column;gap:11px;max-width:660px}
+.row{display:grid;grid-template-columns:238px 1fr 86px;align-items:center;gap:16px}
+.row .lbl{font-size:15px;font-weight:600;color:#d5dccf;white-space:nowrap}
+.track{display:block;height:16px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden;position:relative}
+.bar{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3d4a38,#7d9a5a)}
+.row.hot .bar{background:linear-gradient(90deg,#a8d82e,#d6ff52);box-shadow:0 0 25px rgba(200,244,58,.4)}
+.row .num{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;text-align:right;letter-spacing:-.02em}
+.row.hot .num{color:#c8f43a}
+.card{background:linear-gradient(180deg,rgba(24,31,22,.95),rgba(14,19,13,.97));border:1px solid rgba(255,255,255,.11);border-radius:28px;padding:34px;box-shadow:0 40px 90px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 0%,rgba(200,244,58,.16),transparent 45%);pointer-events:none}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.badge{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:8px 13px;border-radius:999px;background:rgba(200,244,58,.14);color:#c8f43a;border:1px solid rgba(200,244,58,.3)}
+.card-top .code{font-size:13px;color:#8e9a89;letter-spacing:.06em}
+.card h2{font-family:'Bricolage Grotesque',sans-serif;font-size:36px;letter-spacing:-.02em;line-height:1.05;font-weight:700}
+.card .org{font-size:15px;color:#c8f43a;font-weight:700;margin:10px 0 14px;letter-spacing:.02em}
+.card p.desc{font-size:15.5px;line-height:1.5;color:#aeb8a9;margin-bottom:24px}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;margin-bottom:20px}
+.grid4 div{background:#111711;padding:16px 18px}
+.grid4 .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7f8c7b;font-weight:700;margin-bottom:6px}
+.grid4 .v{font-family:'Bricolage Grotesque',sans-serif;font-size:21px;font-weight:700;letter-spacing:-.01em}
+.grid4 .v.small{font-size:17px}
+.cite{display:flex;align-items:center;gap:10px;font-size:13px;color:#9eaa99;margin-bottom:24px}
+.cite b{color:#dbe4d5;font-weight:700}
+.badges{display:flex;flex-wrap:wrap;gap:9px}
+.badges span{font-size:12px;font-weight:700;color:#dfe8d8;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.04);padding:8px 12px;border-radius:10px;display:inline-flex;align-items:center;gap:7px}
+.badges span i{width:6px;height:6px;border-radius:50%;background:#c8f43a;display:inline-block}
+.bottom{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#778273;letter-spacing:.08em;text-transform:uppercase;font-weight:600;border-top:1px solid rgba(255,255,255,.08);padding-top:16px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="glow"></div><div class="glow2"></div>
+<div class="wrap">
+  <div class="top">
+    <span class="chip"><span class="dot"></span>Proyecto 01 · Datos y automatización</span>
+    <span class="meta">PSCP Cataluña · 24 nov 2026</span>
+  </div>
+  <div class="main">
+    <div>
+      <div class="kicker">Pipeline de licitaciones públicas</div>
+      <h1>De 50.370 registros a <em>5 expedientes</em> auditables.</h1>
+      <p class="sub">Pipeline de ingesta, normalización, filtrado temático y extracción documental con citas a documento y página.</p>
+      <div class="funnel">
+        <div class="row"><span class="lbl">Registros PSCP parseados</span><span class="track"><span class="bar" style="width:100%"></span></span><span class="num">50.370</span></div>
+        <div class="row"><span class="lbl">Anuncios del 24/11/2026</span><span class="track"><span class="bar" style="width:62%"></span></span><span class="num">229</span></div>
+        <div class="row"><span class="lbl">Expedientes únicos</span><span class="track"><span class="bar" style="width:49%"></span></span><span class="num">108</span></div>
+        <div class="row"><span class="lbl">PBL sin IVA &lt; 70.000 €</span><span class="track"><span class="bar" style="width:35%"></span></span><span class="num">39</span></div>
+        <div class="row hot"><span class="lbl">Candidatos core revisados</span><span class="track"><span class="bar" style="width:24%"></span></span><span class="num">5</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="badge">Dossier verificado</span><span class="code">CONMIX-0310/2026</span></div>
+      <h2>Digitalización y clasificación automática de RRHH + chatbot</h2>
+      <div class="org">Ajuntament de Reus</div>
+      <p class="desc">OCR/LLM para 3.500 expedientes y 120.000 hojas, más asistente RAG on-premise. Ficha completa con los cuatro bloques extraídos de PCAP y PPT.</p>
+      <div class="grid4">
+        <div><div class="k">PBL sin IVA</div><div class="v">28.181,76 €</div></div>
+        <div><div class="k">PBL con IVA</div><div class="v">34.099,93 €</div></div>
+        <div><div class="k">Cierre</div><div class="v small">09/12/2026 · 23:59</div></div>
+        <div><div class="k">Duración</div><div class="v small">1 año y 6 meses</div></div>
+      </div>
+      <div class="cite"><b>Trazabilidad:</b> PPT p. 5, §3 · PCAP p. 8 · JSON oficial PSCP</div>
+      <div class="badges"><span><i></i>77 tests en verde</span><span><i></i>18/18 enlaces 200</span><span><i></i>8/8 MD5</span></div>
+    </div>
+  </div>
+  <div class="bottom"><span>Node.js · Python · pypdf · Socrata / PSCP</span><span>Fuente pública · Cobertura parcial verificada de Cataluña</span></div>
+</div>
+</body>
+</html>

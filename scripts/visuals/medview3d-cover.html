@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url('../../assets/fonts/bricolage-grotesque.woff2') format('woff2');font-weight:200 800;}
+@font-face{font-family:'Manrope';src:url('../../assets/fonts/manrope.woff2') format('woff2');font-weight:200 800;}
+@font-face{font-family:'Instrument Serif';src:url('../../assets/fonts/instrument-serif-italic.woff2') format('woff2');font-weight:400;font-style:italic;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:'Manrope',sans-serif;background:#070b0a;color:#edf2ea;position:relative;-webkit-font-smoothing:antialiased;padding:38px 46px}
+.bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 52%,rgba(70,150,190,.20),transparent 55%),radial-gradient(circle at 12% 8%,rgba(200,244,58,.10),transparent 42%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center,#000,transparent 82%)}
+.window{position:relative;z-index:2;height:100%;border-radius:26px;background:#0c1213;border:1px solid rgba(255,255,255,.11);box-shadow:0 50px 120px rgba(0,0,0,.65);overflow:hidden;display:flex;flex-direction:column}
+.topbar{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid rgba(255,255,255,.08);background:#0e1516}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#c8f43a,#5fd5c0);color:#0b100b;display:grid;place-items:center;font-weight:800;font-size:16px;letter-spacing:-.04em}
+.crumb{color:#74827d;font-family:'Manrope';font-weight:600;font-size:13px;margin-left:10px;padding-left:14px;border-left:1px solid rgba(255,255,255,.12)}
+.topright{display:flex;align-items:center;gap:10px}
+.pill{font-size:12px;font-weight:700;color:#a9b7b1;border:1px solid rgba(255,255,255,.12);padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.03)}
+.pill.on{color:#c8f43a;border-color:rgba(200,244,58,.35);background:rgba(200,244,58,.08)}
+.avatar{width:34px;height:34px;border-radius:50%;background:#1a2526;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;font-size:11px;font-weight:800;color:#c8f43a}
+.body{flex:1;display:grid;grid-template-columns:248px 1fr 266px;min-height:0}
+.side{padding:22px 20px;border-right:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.side.right{border-right:none;border-left:1px solid rgba(255,255,255,.07)}
+.label{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#6e7d78;margin-bottom:8px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.metric b{font-family:'Bricolage Grotesque';font-size:22px;letter-spacing:-.02em}
+.metric span{font-size:12px;color:#7f8d88;font-weight:700}
+.slider{height:5px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;margin:6px 0 4px}
+.slider i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#c8f43a}
+.slider em{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;background:#0c1213;border:3px solid #c8f43a;transform:translate(-50%,-50%)}
+.divider{height:1px;background:rgba(255,255,255,.07)}
+.item{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.item.active{border-color:rgba(200,244,58,.35);background:rgba(200,244,58,.07)}
+.item .t{font-size:12.5px;font-weight:700;color:#e7eee5}
+.item .s{font-size:11px;color:#7f8d88;margin-top:3px;line-height:1.4}
+.item.active .t{color:#c8f43a}
+.meta-row{display:flex;justify-content:space-between;font-size:12px;color:#899691;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.meta-row b{color:#dfe8db;font-weight:700}
+.viewer{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 20px 12px;gap:12px;min-width:0;background:radial-gradient(circle at 50% 46%,rgba(30,50,54,.55),transparent 72%)}
+.stage{position:relative;width:548px;height:548px;border-radius:18px;overflow:hidden;background:#020404;border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.stage img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.04) brightness(1.02)}
+.stage .cross-h{position:absolute;left:0;right:0;top:62%;height:1px;background:rgba(200,244,58,.28);pointer-events:none}
+.stage .cross-v{position:absolute;top:0;bottom:0;left:41%;width:1px;background:rgba(200,244,58,.28);pointer-events:none}
+.stage .tag{position:absolute;left:14px;top:14px;display:flex;gap:8px;align-items:center}
+.tagpill{font-size:11px;font-weight:800;letter-spacing:.06em;padding:6px 10px;border-radius:8px;background:rgba(7,11,10,.78);border:1px solid rgba(255,255,255,.14);color:#e8f0e6}
+.tagpill.lime{color:#c8f43a;border-color:rgba(200,244,58,.4)}
+.stage .coords{position:absolute;right:14px;bottom:14px;font-size:11px;font-weight:700;color:#b9c6c0;background:rgba(7,11,10,.75);border:1px solid rgba(255,255,255,.1);padding:5px 9px;border-radius:8px}
+.stage .masknote{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:#dfe8db;background:rgba(7,11,10,.78);border:1px solid rgba(255,255,255,.12);padding:7px 11px;border-radius:9px}
+.masknote i{width:9px;height:9px;border-radius:3px;background:#c8f43a;display:inline-block}
+.thumbs{display:flex;align-items:center;gap:10px}
+.thumbs img{width:66px;height:66px;border-radius:10px;object-fit:cover;border:1px solid rgba(255,255,255,.12);opacity:.62}
+.thumbs img.sel{border:2px solid #c8f43a;opacity:1;box-shadow:0 0 20px rgba(200,244,58,.25)}
+.thumb-info{margin-left:8px;font-size:11.5px;color:#87958f;line-height:1.45}
+.thumb-info b{display:block;color:#dce6d8;font-size:12.5px}
+.tool{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.08);font-size:12.5px;font-weight:700;color:#c8d3cc;margin-bottom:8px;background:rgba(255,255,255,.02)}
+.tool.active{background:linear-gradient(90deg,rgba(200,244,58,.18),rgba(200,244,58,.06));border-color:rgba(200,244,58,.4);color:#eaf7c4}
+.tool .ic{width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.07);display:grid;place-items:center;font-size:11px;color:#c8f43a;font-weight:800}
+.btn{margin-top:auto;border-radius:12px;padding:12px 14px;text-align:center;font-size:12.5px;font-weight:800}
+.btn.primary{background:#c8f43a;color:#0c110c}
+.btn.ghost{border:1px solid rgba(255,255,255,.13);color:#d8e2d5;margin-top:8px}
+.overlay-title{position:absolute;left:46px;bottom:40px;z-index:4;font-family:'Bricolage Grotesque';font-weight:700;letter-spacing:-.03em;font-size:15px;color:#c8f43a;background:rgba(7,11,10,.8);border:1px solid rgba(200,244,58,.3);padding:8px 13px;border-radius:99px}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+<div class="window">
+  <div class="topbar">
+    <div class="brand"><span class="logo">M</span>MedView3D <span class="crumb">patient0002.nii · Visualizador y editor NIfTI</span></div>
+    <div class="topright"><span class="pill">24 fases</span><span class="pill">12 cortes</span><span class="pill on">Máscara activa</span><span class="avatar">GB</span></div>
+  </div>
+  <div class="body">
+    <aside class="side">
+      <div>
+        <div class="label">Fase</div>
+        <div class="metric"><b>13 / 24</b><span>cine cardíaco</span></div>
+        <div class="slider"><i style="width:52%"></i><em style="left:52%"></em></div>
+      </div>
+      <div>
+        <div class="label">Corte</div>
+        <div class="metric"><b>5 / 12</b><span>eje corto</span></div>
+        <div class="slider"><i style="width:38%"></i><em style="left:38%"></em></div>
+      </div>
+      <div class="divider"></div>
+      <div>
+        <div class="label">Cortes marcados</div>
+        <div class="item active"><div class="t">Corte 5 · fase 13</div><div class="s">Ventrículo izquierdo visible. Revisar borde endocárdico.</div></div>
+        <div class="item"><div class="t">Corte 4 · fase 08</div><div class="s">Referencia anatómica · sin máscara.</div></div>
+        <div class="item"><div class="t">Corte 7 · fase 23</div><div class="s">Pendiente de anotar.</div></div>
+      </div>
+      <div class="divider"></div>
+      <div>
+        <div class="label">Volumen</div>
+        <div class="meta-row"><span>Formato</span><b>NIfTI (.nii)</b></div>
+        <div class="meta-row"><span>Dimensiones</span><b>320 × 320</b></div>
+        <div class="meta-row"><span>Fases</span><b>24</b></div>
+        <div class="meta-row"><span>Cortes</span><b>12</b></div>
+      </div>
+    </aside>
+    <main class="viewer">
+      <div class="stage">
+        <img src="med_slice_overlay.png" alt="Corte cardíaco con máscara">
+        <span class="cross-h"></span><span class="cross-v"></span>
+        <div class="tag"><span class="tagpill lime">Corte 5 / 12</span><span class="tagpill">Fase 13 / 24</span></div>
+        <div class="masknote"><i></i>Máscara · ventrículo izquierdo</div>
+        <div class="coords">320 × 320 · ventana 99 %</div>
+      </div>
+      <div class="thumbs">
+        <img src="med_thumb_0.png" alt=""><img src="med_thumb_1.png" alt=""><img class="sel" src="med_thumb_2.png" alt=""><img src="med_thumb_3.png" alt="">
+        <div class="thumb-info"><b>Navegación por fases</b>Brillo y contraste ajustables · 4 cortes anotados</div>
+      </div>
+    </main>
+    <aside class="side right">
+      <div>
+        <div class="label">Herramientas de máscara</div>
+        <div class="tool active"><span class="ic">✎</span>Pincel</div>
+        <div class="tool"><span class="ic">⌫</span>Borrador</div>
+        <div class="tool"><span class="ic">⬡</span>Polígono</div>
+        <div class="label" style="margin-top:16px">Anotaciones</div>
+        <div class="item"><div class="t">Corte 5 · ventrículo izq.</div><div class="s">Pincel · 1.240 px · guardado</div></div>
+        <div class="item"><div class="t">Corte 6 · aurícula</div><div class="s">Polígono · importada</div></div>
+      </div>
+      <div class="divider"></div>
+      <div>
+        <div class="label">Resumen</div>
+        <div class="meta-row"><span>Cortes con máscara</span><b>4</b></div>
+        <div class="meta-row"><span>Regiones</span><b>6</b></div>
+        <div class="meta-row"><span>Comentarios</span><b>3</b></div>
+      </div>
+      <div>
+        <div class="btn ghost">Importar máscara existente</div>
+        <div class="btn primary">Exportar máscara (.nii)</div>
+      </div>
+    </aside>
+  </div>
+</div>
+<span class="overlay-title">MedView3D · Visualizador y editor de imágenes médicas NIfTI</span>
+</body>
+</html>

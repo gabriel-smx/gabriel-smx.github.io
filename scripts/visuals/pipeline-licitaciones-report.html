@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url('../../assets/fonts/bricolage-grotesque.woff2') format('woff2');font-weight:200 800;}
+@font-face{font-family:'Manrope';src:url('../../assets/fonts/manrope.woff2') format('woff2');font-weight:200 800;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:1000px;overflow:hidden}
+body{font-family:'Manrope',sans-serif;background:#efede5;color:#141712;-webkit-font-smoothing:antialiased;padding:54px 84px}
+.doc{background:#fbfaf6;border:1px solid #dedbd0;border-radius:6px;box-shadow:0 30px 70px rgba(20,23,18,.12);padding:56px 64px;height:100%;position:relative;overflow:hidden}
+.doc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:#c8f43a}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#6f776a;margin-bottom:14px}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-size:46px;letter-spacing:-.03em;line-height:1.05;margin-bottom:18px}
+.notice{background:#fdf4d8;border:1px solid #ecd58e;border-radius:12px;padding:14px 18px;font-size:14px;line-height:1.5;color:#5d4a12;margin-bottom:26px}
+.notice b{color:#3a2d06}
+h2{font-family:'Bricolage Grotesque',sans-serif;font-size:23px;letter-spacing:-.015em;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:360px 1fr;gap:40px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7a8174;text-align:left;padding:8px 10px;border-bottom:1.5px solid #d8d5ca;font-weight:800}
+td{padding:10px 10px;border-bottom:1px solid #e7e4da;vertical-align:top;line-height:1.35}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+td.exp{font-weight:800;white-space:nowrap}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:4px 8px;border-radius:99px;background:#e6f7b6;color:#33450a;white-space:nowrap}
+.muted{color:#6e7568}
+.foot{margin-top:20px;font-size:12px;color:#7a8174;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="kicker">Entregable · Reto técnico · 30 nov 2026</div>
+  <h1>Resultado del reto — Licitaciones del 24/11/2026</h1>
+  <div class="notice"><b>Aviso de alcance:</b> resultado parcial verificado de Cataluña (PSCP), no la lista completa de España. Los feeds estatales PLACSP estaban bloqueados y el ZIP 643 corrupto. Los datos no verificados se marcan como pendientes; no se inventa ningún dato.</div>
+  <div class="cols">
+    <div>
+      <h2>1. Resultado del filtro</h2>
+      <table>
+        <tbody>
+          <tr><td>Anuncios del 24/11/2026</td><td class="num">229</td></tr>
+          <tr><td>Expedientes únicos</td><td class="num">108</td></tr>
+          <tr><td>PBL sin IVA &lt; 70.000 €</td><td class="num">39</td></tr>
+          <tr><td>Candidatos core</td><td class="num">5</td></tr>
+          <tr><td>Dudosos</td><td class="num">3</td></tr>
+          <tr><td>Descartados</td><td class="num">31</td></tr>
+          <tr><td>No temáticos revisados</td><td class="num">26</td></tr>
+          <tr><td>Falsos negativos</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2>2. Candidatos: datos básicos</h2>
+      <table>
+        <thead><tr><th>Expediente</th><th>Órgano</th><th style="text-align:right">PBL sin IVA</th><th style="text-align:right">PBL con IVA</th><th>Cierre</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td class="exp">CONMIX-0310/2026</td><td>Ajuntament de Reus</td><td class="num">28.181,76 €</td><td class="num">34.099,93 €</td><td>09/12/2026 23:59</td><td><span class="badge">Completo</span></td></tr>
+          <tr><td class="exp">2611MS04</td><td>CCMA</td><td class="num">22.000,00 €</td><td class="num">26.620,00 €</td><td>09/12/2026 13:00</td><td><span class="badge">Completo</span></td></tr>
+          <tr><td class="exp">914787/26</td><td>Àrea Metropolitana de Barcelona</td><td class="num">32.793,00 €</td><td class="num">39.679,53 €</td><td>09/12/2026 14:00</td><td><span class="badge">Completo</span></td></tr>
+          <tr><td class="exp">8004330008-2026-0011604</td><td>Diputació de Tarragona</td><td class="num">57.600,00 €</td><td class="num">69.696,00 €</td><td>02/12/2026 14:00</td><td><span class="badge">Completo *</span></td></tr>
+          <tr><td class="exp">006_26001719</td><td>Institut de Cultura de Barcelona</td><td class="num">57.953,80 €</td><td class="num">70.124,10 €</td><td>28/12/2026 12:00</td><td><span class="badge">Completo *</span></td></tr>
+        </tbody>
+      </table>
+      <div class="foot"><span>* Salvedades documentales indicadas en la ficha (fórmula del anexo XII y fecha DOUE/PSCP).</span><span>67/67 + 10/10 tests · 18/18 enlaces · 8/8 MD5</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
